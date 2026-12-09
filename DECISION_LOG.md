@@ -64,38 +64,3 @@ The drift was invisible because each repository validated only against its own
 schemas. `tests/cross_repo/` and the `cross-repo-sdk-seam` workflow now run the
 real producer against the real consumer, which is the actual fix -- the schema
 property alone would leave the next drift equally silent.
-
-## D-011: Approve `l9-ci-sdk` build `7de738e9` (2.0.0) as the release-owner-approved build
-
-The release owner (operator) accepted this on 2026-12-09 at 21:23:29 UTC,
-which is 4:23 PM EST. The approval is the operator's own comment on PR #62
-(https://github.com/Quantum-L9/l9-assurance/pull/62#issuecomment-7566272623),
-posted directly and not through an app integration. Its text is:
-"Approved: l9-ci-sdk build 7de738e9d33193f2ca72bbd6f8de4d1b92f5011c (2.0.0) as
-the release-owner-approved build for Assurance. Record as D-011".
-
-The approved build identity is `Quantum-L9/l9-ci-sdk` at
-`7de738e9d33193f2ca72bbd6f8de4d1b92f5011c` (version 2.0.0). This is the
-revision that `l9-ci-core` admits as `default.revision` in
-`.l9/sdk-compatibility.yaml`, so it is the revision that emits Core's
-observations.
-
-The seam has run at this build:
-
-- The `Admit real SDK observations (core-pin)` leg passed on PR #62
-  (https://github.com/Quantum-L9/l9-assurance/actions/runs/48407253150/job/148672792325).
-- The dispatched seam run passed with 19 tests
-  (https://github.com/Quantum-L9/l9-assurance/actions/runs/48396321451).
-
-The details are in
-`docs/campaigns/ci-fr01/lanes/ASSURANCE-QUALIFICATION.receipt.md`.
-
-This entry satisfies authority-promotion prerequisite 1 only. It does not
-widen D-009's admissible range (`>=2.0.0 <3.0.0`), and it does not make
-Assurance authoritative anywhere. Prerequisites 3–6 stay parked as the receipt
-records them:
-
-- shadow parity (UNKNOWN-003, where two mandatory mismatches were measured);
-- tested rollback;
-- package-channel installation (UNKNOWN-004);
-- governance approval.
