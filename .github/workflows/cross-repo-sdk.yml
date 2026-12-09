@@ -20,15 +20,8 @@ on:
   schedule:
     # Daily, so SDK-side drift surfaces here rather than in a release.
     - cron: '17 6 * * *'
+  # A manual run re-proves Core's admitted SDK pin only; it takes no input.
   workflow_dispatch:
-    inputs:
-      sdk-ref:
-        description: >-
-          Full 40-hex l9-ci-sdk commit SHA to prove this assurance revision
-          against. It must be Core's admitted default.revision or an ancestor
-          of l9-ci-sdk main. Leave empty to use Core's admitted pin.
-        required: false
-        default: ''
 
 permissions:
   contents: read
@@ -47,29 +40,25 @@ jobs:
     # leg reads that pin from Core's main at run time rather than copying it
     # here, so it cannot go stale when Core moves its pin.
     #
-    # The legs depend on the trigger, so the default branch runs only SDK
-    # revisions that are already trusted:
-    #   pull_request      core-pin + main (SDK main runs only in the
-    #                     unprivileged pull-request context)
-    #   push, schedule    core-pin only (the revision Core admitted)
-    #   workflow_dispatch core-pin + dispatch (`sdk-ref` must be Core's pin or
-    #                     a full SHA that is an ancestor of SDK main; this is
-    #                     verified before checkout and fails closed)
+    # The legs depend on the trigger, so the default branch runs only the SDK
+    # revision Core admitted:
+    #   pull_request                         core-pin + main (SDK main runs only
+    #                                        in the unprivileged pull-request
+    #                                        context)
+    #   push, schedule, workflow_dispatch    core-pin only
     name: Admit real SDK observations (${{ matrix.sdk }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        sdk: ${{ fromJSON(github.event_name == 'pull_request' && '["core-pin","main"]' || github.event_name == 'workflow_dispatch' && '["core-pin","dispatch"]' || '["core-pin"]') }}
+        sdk: ${{ fromJSON(github.event_name == 'pull_request' && '["core-pin","main"]' || '["core-pin"]') }}
     steps:
       - name: Check out assurance
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
 
-      # Every leg needs Core's admitted pin, either as its own revision or to
-      # check a dispatched SHA against it.
       - name: Check out Core's SDK compatibility pin
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
@@ -80,26 +69,12 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
-      # Full SDK main history is fetched only to verify a dispatched SHA's
-      # ancestry. Nothing from this checkout is installed or executed.
-      - name: Fetch l9-ci-sdk main history for ancestry verification
-        if: matrix.sdk == 'dispatch'
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-        with:
-          repository: Quantum-L9/l9-ci-sdk
-          ref: main
-          path: .l9-ci-sdk-main
-          fetch-depth: 0
-          persist-credentials: false
-
-      # Fails closed. Core's pin must be a full commit SHA, a dispatched ref
-      # must be that pin or a full SHA reachable from SDK main, and nothing
-      # falls back to a branch name on the default branch.
+      # Fails closed: Core's pin must be a full commit SHA, and the default
+      # branch never falls back to a branch name.
       - name: Resolve the SDK revision to prove
         id: sdk
         env:
           LEG: ${{ matrix.sdk }}
-          DISPATCH_REF: ${{ github.event.inputs.sdk-ref }}
         run: |
           pin="$(awk '/^default:/{d=1;next} /^[^ ]/{d=0} d && $1=="revision:"{print $2; exit}' \
             .l9-ci-core/.l9/sdk-compatibility.yaml)"
@@ -113,18 +88,6 @@ jobs:
               ;;
             main)
               ref="main"
-              ;;
-            dispatch)
-              ref="${DISPATCH_REF:-${pin}}"
-              if ! printf '%s' "${ref}" | grep -Eq '^[0-9a-f]{40}$'; then
-                echo "::error::sdk-ref must be a full 40-hex commit SHA: '${ref}'"
-                exit 1
-              fi
-              if [ "${ref}" != "${pin}" ] \
-                && ! git -C .l9-ci-sdk-main merge-base --is-ancestor "${ref}" HEAD; then
-                echo "::error::sdk-ref ${ref} is neither Core's admitted pin nor an ancestor of l9-ci-sdk main"
-                exit 1
-              fi
               ;;
             *)
               echo "::error::unknown SDK leg '${LEG}'"

@@ -73,11 +73,11 @@ the value is a full 40-character SHA. The other legs are bounded by trust:
 
 - **`pull_request`:** adds a `main` leg (SDK `main`), and only in that
   unprivileged context.
-- **`push` and `schedule`:** run Core's admitted pin only. The daily run keeps
-  proving the revision Core actually runs.
-- **`workflow_dispatch`:** adds a `dispatch` leg. Its `sdk-ref` must be Core's
-  pin or a full SHA that is an ancestor of SDK `main`. The workflow verifies
-  this before checkout and fails closed otherwise.
+- **`push`, `schedule` and `workflow_dispatch`:** run Core's admitted pin
+  only. The daily run keeps proving the revision Core actually runs, and a
+  manual run takes no input, so it can only re-run that pin (operator
+  decision, 2026-12-09). The `sdk-ref` dispatch input that hosted run
+  48396321451 used no longer exists.
 
 The job keeps `permissions: contents: read`, `persist-credentials: false` on
 every checkout, and no dependency cache. No test, threshold or promotion
