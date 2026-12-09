@@ -67,9 +67,20 @@ D-010 and is covered by `tests/cross_repo/test_sdk_assurance_observation.py`.
 The defect fixed here is one of coverage, not of runtime code.
 `cross-repo-sdk.yml` checked out `l9-ci-sdk@main`, which is not the revision
 Core runs, so the seam could stay green while Core's pin was never exercised.
-The workflow now runs a `core-pin` leg and a `main` leg. The `core-pin` leg
-reads `default.revision` from `l9-ci-core@main` at run time and fails closed
-unless the value is a full 40-character SHA. No test, threshold or promotion
+The workflow now runs a `core-pin` leg on every trigger. That leg reads
+`default.revision` from `l9-ci-core@main` at run time and fails closed unless
+the value is a full 40-character SHA. The other legs are bounded by trust:
+
+- **`pull_request`:** adds a `main` leg (SDK `main`), and only in that
+  unprivileged context.
+- **`push` and `schedule`:** run Core's admitted pin only. The daily run keeps
+  proving the revision Core actually runs.
+- **`workflow_dispatch`:** adds a `dispatch` leg. Its `sdk-ref` must be Core's
+  pin or a full SHA that is an ancestor of SDK `main`. The workflow verifies
+  this before checkout and fails closed otherwise.
+
+The job keeps `permissions: contents: read`, `persist-credentials: false` on
+every checkout, and no dependency cache. No test, threshold or promotion
 criterion changed.
 
 ## Harness production prerequisites
