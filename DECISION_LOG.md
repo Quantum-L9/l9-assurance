@@ -90,10 +90,11 @@ The seam has run at this build:
 The details are in
 `docs/campaigns/ci-fr01/lanes/ASSURANCE-QUALIFICATION.receipt.md`.
 
-This entry satisfies authority-promotion prerequisite 1 only. It does not
-widen D-009's admissible range (`>=2.0.0 <3.0.0`), and it does not make
-Assurance authoritative anywhere. Prerequisites 3–6 stay parked as the receipt
-records them:
+This entry records the approved SDK build only, which satisfies
+authority-promotion prerequisite 1. **It does not authorize promoting
+Assurance.** It does not widen D-009's admissible range (`>=2.0.0 <3.0.0`),
+and it does not make Assurance authoritative anywhere. Prerequisites 3–6 stay
+parked as the receipt records them:
 
 - shadow parity (UNKNOWN-003, where two mandatory mismatches were measured);
 - tested rollback;
