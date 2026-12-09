@@ -247,6 +247,52 @@ correct.**
   - *Publication:* pending, because the publish gate's overlap check against
     Core #509 is confined to rendered outputs.
 
+## CodeQL alerts on `cross-repo-sdk.yml` (left open for the operator)
+
+At #62 head `913d668`, CodeQL check run 148741504129 reports 2 high alerts:
+"Cache Poisoning via execution of untrusted code".
+
+**(a) Query trace.**
+
+- *Query:* CodeQL Actions query `actions/cache-poisoning/poisonable-step`
+  (`actions/ql/src/Security/CWE-349/CachePoisoningViaPoisonableStep.ql`).
+- *Source:* `steps.sdk.outputs.ref`. It is written at
+  `.github/workflows/cross-repo-sdk.yml:97` and consumed by the checkout at
+  `:100-106` (`ref: ${{ steps.sdk.outputs.ref }}` at `:104`).
+- *Sinks:*
+  - Alert 1, `:122-127`: `pip install ./ ./.l9-ci-sdk` builds the checked-out
+    SDK.
+  - Alert 2, `:138-141`: `python -m pytest -q tests/cross_repo` imports it.
+- *Events:* `schedule` (`:20`) and `workflow_dispatch` (`:24`), which the
+  query models as externally triggerable.
+- *Why the checkout counts as untrusted:* the classification comes from the
+  `ActionsMutableRefCheckout` heuristic in `UntrustedCheckoutQuery.qll`. It
+  treats any step output whose name matches `.*(head|branch|ref).*` as a
+  pull-request head ref. No modelled remote flow source reaches it.
+- *Code flows:* not retrievable here. This session's code-scanning API returns
+  403 "Resource not accessible by integration". The trace above is taken from
+  the check-run annotations and the query source.
+
+**(b) Trust boundary of the checkout on those events.**
+
+- *Revision:* `push`, `schedule` and `workflow_dispatch` run only the
+  `core-pin` leg (`:55`). That revision is Core's admitted
+  `default.revision`, read from `l9-ci-core@main` `.l9/sdk-compatibility.yaml`
+  (`:79`). It is checked to be a full 40-hex SHA, and the job fails closed
+  otherwise.
+- *No pull-request input:* `workflow_dispatch` takes no input, and no
+  `pull_request`-derived ref reaches these legs. SDK `main` runs only on
+  `pull_request` (`:55`).
+- *Permissions:* `permissions: contents: read` (`:26-27`), and
+  `persist-credentials: false` on every checkout (`:60`, `:70`, `:106`).
+- *Cache:* none (`:112-113`).
+
+**Dismissal.** Dismissing these two alerts as "false positive" was approved
+by an operator decision in chat on 2026-12-09, relayed by the CI CTO. This
+session cannot perform it because the code-scanning API returns 403, so it is
+left to the operator. Nothing is suppressed globally, and no query
+configuration or exclusion is changed.
+
 ## Observability Core
 
 Unchanged. No existing runtime consumer has a handoff that can be activated
