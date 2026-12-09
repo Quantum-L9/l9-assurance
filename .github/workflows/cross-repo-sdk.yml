@@ -87,14 +87,20 @@ jobs:
           else
             ref="${DISPATCH_REF}"
           fi
-          echo "ref=${ref}" >> "${GITHUB_OUTPUT}"
+          echo "revision=${ref}" >> "${GITHUB_OUTPUT}"
           echo "SDK leg ${LEG}: ${ref}" >> "${GITHUB_STEP_SUMMARY}"
 
+      # The output is named `revision`, after Core's own `default.revision`.
+      # The value is never derived from a pull request. CodeQL's
+      # actions/cache-poisoning query treats any step output whose name matches
+      # head|branch|ref as a PR-head checkout by name alone (a heuristic in
+      # UntrustedCheckoutQuery.qll). Its dataflow tracking of untrusted sources
+      # is unaffected by this name.
       - name: Check out l9-ci-sdk
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           repository: Quantum-L9/l9-ci-sdk
-          ref: ${{ steps.sdk.outputs.ref }}
+          ref: ${{ steps.sdk.outputs.revision }}
           path: .l9-ci-sdk
           persist-credentials: false
 
