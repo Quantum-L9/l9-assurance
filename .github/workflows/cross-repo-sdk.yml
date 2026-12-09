@@ -36,20 +36,65 @@ concurrency:
 
 jobs:
   seam:
-    name: Admit real SDK observations
+    # Two producer revisions, because "SDK main" and "the SDK Core runs" are
+    # different commits: Core admits one SDK revision at a time in
+    # `l9-ci-core/.l9/sdk-compatibility.yaml` (`default.revision`) and lags
+    # main. Proving only main left the revision that actually emits the
+    # observations unproven (CI-FR01 assurance qualification). The `core-pin`
+    # leg reads that pin from Core's main at run time rather than copying it
+    # here, so it cannot go stale when Core moves its pin.
+    name: Admit real SDK observations (${{ matrix.sdk }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk:
+          - core-pin
+          - main
     steps:
       - name: Check out assurance
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
 
+      - name: Check out Core's SDK compatibility pin
+        if: matrix.sdk == 'core-pin'
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          repository: Quantum-L9/l9-ci-core
+          ref: main
+          path: .l9-ci-core
+          sparse-checkout: .l9/sdk-compatibility.yaml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      # Fails closed: no pin, or a pin that is not a full commit SHA, is an
+      # error, never a fallback to main.
+      - name: Resolve the SDK revision to prove
+        id: sdk
+        env:
+          LEG: ${{ matrix.sdk }}
+          DISPATCH_REF: ${{ github.event.inputs.sdk-ref || 'main' }}
+        run: |
+          if [ "${LEG}" = "core-pin" ]; then
+            ref="$(awk '/^default:/{d=1;next} /^[^ ]/{d=0} d && $1=="revision:"{print $2; exit}' \
+              .l9-ci-core/.l9/sdk-compatibility.yaml)"
+            if ! printf '%s' "${ref}" | grep -Eq '^[0-9a-f]{40}$'; then
+              echo "::error::Core default.revision is not a full commit SHA: '${ref}'"
+              exit 1
+            fi
+          else
+            ref="${DISPATCH_REF}"
+          fi
+          echo "ref=${ref}" >> "${GITHUB_OUTPUT}"
+          echo "SDK leg ${LEG}: ${ref}" >> "${GITHUB_STEP_SUMMARY}"
+
       - name: Check out l9-ci-sdk
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           repository: Quantum-L9/l9-ci-sdk
-          ref: ${{ github.event.inputs.sdk-ref || 'main' }}
+          ref: ${{ steps.sdk.outputs.ref }}
           path: .l9-ci-sdk
           persist-credentials: false
 
@@ -72,6 +117,7 @@ jobs:
 
       - name: Report the proven revisions
         run: |
+          echo "l9-ci-sdk producer revision: $(git -C .l9-ci-sdk rev-parse HEAD)"
           python - <<'PY'
           import l9_assurance, l9_ci
           print(f"l9-ci-sdk producer version: {l9_ci.__version__}")
