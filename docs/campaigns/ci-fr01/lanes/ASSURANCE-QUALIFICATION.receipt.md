@@ -132,6 +132,80 @@ UNKNOWN-003 stays open, now with evidence: two unresolved mandatory mismatches
 in the one run evaluated. Nothing here changes a threshold, a policy or Core
 gating.
 
+### Reconciliation against governing control semantics
+
+Each mismatch was traced to the control that governs it, the source of that
+control's semantics, and its root cause. Neither mismatch comes from an
+Assurance defect, so no Assurance code changed and no test was added. Every
+finding stays open: nothing was dismissed, waived or weakened, and Core was
+not changed.
+
+**Mismatch A: `L9.CI.MANDATORY_FINDINGS_ABSENT`. Classification: genuine
+divergence. Assurance is correct by the semantics it owns, and Core's canary
+applies a different, Core-owned policy.**
+
+- *Governing control:* `L9.CI.MANDATORY_FINDINGS_ABSENT`, at
+  `controls/ci/mandatory-findings.yaml:35-41` and the embedded copy at
+  `src/l9_assurance/protocol/release-zero/controls/ci/mandatory-findings.yaml:35-41`.
+  It sets `evaluation.type: no-matching-findings` with
+  `mandatoryFindingSeverities: [critical, high]`.
+  `src/l9_assurance/controls/evaluate.py:149-165` fails the control on any
+  `open` finding at those severities.
+- *Semantics source:* Assurance owns this policy. The producer contract says
+  the same at `l9-ci-sdk@7de738e9` `l9_ci/integration/observation.py:286-287`:
+  "All canonical findings are retained. Assurance owns the policy that decides
+  which severities are mandatory." The SDK projects every finding with
+  `disposition: open` (line 328) and carries Core's rule mode only as opaque
+  `metadata.classification`.
+- *Evidence:* two `high` Semgrep findings
+  `python.lang.security.audit.dangerous-subprocess-use-tainted-env-args`, both
+  with `disposition: open`:
+  - `l9-ci-core@eededd3a` `.github/actions/validate-bundle/validate.py:74`, a
+    `subprocess.run(command, check=False)`. The same line is still present on
+    Core main `4f31153b`.
+  - `.github/actions/run-repository-verification/run.py:1288-1300`.
+- *Why Core's verdict was success:* Core's Semgrep policy
+  `.github/actions/resolve-governance/semgrep-policy.yaml:18-21` maps this rule
+  to `policy_key: actions.env-sourced-argv` with `mode: advisory`, so the
+  canary scan does not block on it. The findings carry that classification
+  (`mode: advisory`, `resolution_status: explicit`).
+- *Owner and smallest unblocker:* the Core gating owner (CI CTO). Either fix
+  the two subprocess call sites in Core, or reach a governed decision that this
+  rule is not mandatory for Core. The control already allows a time-boxed
+  waiver with `repository-owner` and `security-owner` roles. Reading the
+  producer's advisory mode inside Assurance would weaken Assurance's own
+  policy, so it is not proposed.
+
+**Mismatch B: `L9.CI.REPOSITORY_METADATA`. Classification: Core defect.
+Core's canary emits a check for a contract Core never adopted. Assurance is
+correct.**
+
+- *Governing control:* `L9.CI.REPOSITORY_METADATA`, at
+  `controls/ci/repository-metadata.yaml:35-37`
+  (`evaluation.type: all-requirements-satisfied`; `waiver.allowed: false`).
+  It maps the producer's `failed` to `CONTROL_POSITIVE_FAILURE`.
+- *Semantics source:* the check `l9.repository-metadata` is owned by
+  `l9-ci-sdk` (`registry/checks.yaml:5-9`). The SDK projector
+  (`l9-ci-sdk@7de738e9` `l9_ci/commands/observations.py:348-460`) passes only
+  when the committed `MANIFEST.md` equals the manifest derived from the tree.
+  A missing manifest compares `None` against the rendered manifest and yields
+  `failed`. SDK ADR 0009 makes manifest adoption opt-in: "Downstream consumers
+  adopt by copying the workflow".
+- *Evidence:* the failure was reproduced locally with SDK `7de738e9` against a
+  clean checkout of `l9-ci-core@eededd3a`, using `--tracked-only` exactly as
+  `promotion-canary.yml:4460` does. The result was `failed`, and the
+  `MANIFEST.md` artifact digest `99e2143b…` equals the hosted observation's.
+  `l9-ci-core` tracks no `MANIFEST.md` at `eededd3a` or at main `4f31153b`.
+- *Why Core's verdict was success:* Core runs no manifest gate. Core's success
+  is therefore silence on this check, not agreement with it.
+- *Owner and smallest unblocker:* the Core gating owner (CI CTO). Either
+  `promotion-canary.yml` skips `project-repository-metadata` for repositories
+  that track no `MANIFEST.md` (which yields "evidence absent", already a
+  handled path at `promotion-canary.yml:4456-4471`), or Core adopts the
+  manifest contract. A producer-side refinement, in which the SDK reports
+  `skipped` when the manifest is absent, would be an `l9-ci-sdk` change for
+  its owner to decide.
+
 ## Observability Core
 
 Unchanged. No existing runtime consumer has a handoff that can be activated
