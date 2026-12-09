@@ -180,12 +180,31 @@ applies a different, Core-owned policy.**
   to `policy_key: actions.env-sourced-argv` with `mode: advisory`, so the
   canary scan does not block on it. The findings carry that classification
   (`mode: advisory`, `resolution_status: explicit`).
-- *Owner and smallest unblocker:* the Core gating owner (CI CTO). Either fix
-  the two subprocess call sites in Core, or reach a governed decision that this
-  rule is not mandatory for Core. The control already allows a time-boxed
-  waiver with `repository-owner` and `security-owner` roles. Reading the
-  producer's advisory mode inside Assurance would weaken Assurance's own
-  policy, so it is not proposed.
+- *Call-site taint trace (Core main `7f4c764f`): neither site is tainted.*
+  - `validate-bundle/validate.py:74`:
+    - `L9_EXECUTABLE` comes only from `steps.sdk.outputs.executable`, which
+      is Core's hash-locked `provision-sdk`. All 8 callers in 7 workflows use
+      that source, and `validate_executable` checks it is an absolute,
+      executable path.
+    - `L9_BUNDLE` is a Core runtime path. `validate_bundle` confines it to
+      `GITHUB_WORKSPACE` and requires it to exist.
+    - `L9_MINIMUM_SDK_VERSION` is a `workflow_call` input set by the calling
+      workflow's author (`normalize-semgrep-report.yml:137,199`).
+    - The arguments are passed as a list, with no shell.
+  - `run-repository-verification/run.py:1288-1300`:
+    - The command is `sys.executable -I` with a fixed tool path
+      (`TEST_SCOPE_TOOL`, line 925).
+    - `--base` comes from the runner's event payload and is accepted only if
+      it matches `^[0-9a-f]{40}$` (`_FULL_SHA`, line 178; lines 1180-1214).
+    - The arguments are passed as a list, with no shell.
+- *Status: open policy divergence, owned by the CI CTO and the operator.*
+  There is no call-site defect to fix. Assurance's policy treats a `high`
+  finding as mandatory, while Core classifies this rule as advisory under
+  `actions.env-sourced-argv`. Neither side is changed here: Core's policy mode
+  stays as it is, no `nosemgrep` was added, and Assurance's policy is not
+  weakened. The control's governed waiver (`repository-owner` +
+  `security-owner`, up to 7 days) is available to its owners. Using it is
+  their decision, not a step taken here.
 
 **Mismatch B: `L9.CI.REPOSITORY_METADATA`. Classification: Core defect.
 Core's canary emits a check for a contract Core never adopted. Assurance is
@@ -209,13 +228,24 @@ correct.**
   `l9-ci-core` tracks no `MANIFEST.md` at `eededd3a` or at main `4f31153b`.
 - *Why Core's verdict was success:* Core runs no manifest gate. Core's success
   is therefore silence on this check, not agreement with it.
-- *Owner and smallest unblocker:* the Core gating owner (CI CTO). Either
-  `promotion-canary.yml` skips `project-repository-metadata` for repositories
-  that track no `MANIFEST.md` (which yields "evidence absent", already a
-  handled path at `promotion-canary.yml:4456-4471`), or Core adopts the
-  manifest contract. A producer-side refinement, in which the SDK reports
-  `skipped` when the manifest is absent, would be an `l9-ci-sdk` change for
-  its owner to decide.
+- *Root:* the Core emitter. Core's shadow `obs_metadata` step is defined in
+  `central-semgrep.yml` and rendered into `nightly-sink.yml` and
+  `promotion-canary.yml`. It projects the check for every scanned repository.
+  The SDK projector cannot tell whether a repository adopted the contract, and
+  the Assurance consumer maps `failed` correctly.
+- *Root fix:* Core commit `0c6c283525a9b9ef28f04345b3ce9e9d76e5876b` on
+  `l9-ci-core` branch `fix/canary-metadata-adoption`, one commit on main
+  `7f4c764f`. When the revision tracks no `MANIFEST.md`, the step now emits a
+  declared absence instead of running the projector. Repositories that adopted
+  the contract are projected exactly as before, and an absence is
+  indeterminate in Assurance, never a pass.
+  - *Test:* `tests/workflows/test_assurance_shadow_observations.py::
+    test_metadata_for_a_repository_without_a_manifest_is_a_declared_absence`
+    fails without the change.
+  - *Results:* 278 passed and 1 skipped (no `bandit` on PATH) across the
+    shadow, canary and sink suites.
+  - *Publication:* pending, because the publish gate's overlap check against
+    Core #509 is confined to rendered outputs.
 
 ## Observability Core
 
