@@ -68,9 +68,20 @@ D-010 and is covered by `tests/cross_repo/test_sdk_assurance_observation.py`.
 The defect fixed here is one of coverage, not of runtime code.
 `cross-repo-sdk.yml` checked out `l9-ci-sdk@main`, which is not the revision
 Core runs, so the seam could stay green while Core's pin was never exercised.
-The workflow now runs a `core-pin` leg and a `main` leg. The `core-pin` leg
-reads `default.revision` from `l9-ci-core@main` at run time and fails closed
-unless the value is a full 40-character SHA. No test, threshold or promotion
+The workflow now runs a `core-pin` leg on every trigger. That leg reads
+`default.revision` from `l9-ci-core@main` at run time and fails closed unless
+the value is a full 40-character SHA. The other legs are bounded by trust:
+
+- **`pull_request`:** adds a `main` leg (SDK `main`), and only in that
+  unprivileged context.
+- **`push`, `schedule` and `workflow_dispatch`:** run Core's admitted pin
+  only. The daily run keeps proving the revision Core actually runs, and a
+  manual run takes no input, so it can only re-run that pin (operator
+  decision, 2026-12-09). The `sdk-ref` dispatch input that hosted run
+  48396321451 used no longer exists.
+
+The job keeps `permissions: contents: read`, `persist-credentials: false` on
+every checkout, and no dependency cache. No test, threshold or promotion
 criterion changed.
 
 ## Harness production prerequisites
@@ -132,6 +143,156 @@ basis.
 UNKNOWN-003 stays open, now with evidence: two unresolved mandatory mismatches
 in the one run evaluated. Nothing here changes a threshold, a policy or Core
 gating.
+
+### Reconciliation against governing control semantics
+
+Each mismatch was traced to the control that governs it, the source of that
+control's semantics, and its root cause. Neither mismatch comes from an
+Assurance defect, so no Assurance code changed and no test was added. Every
+finding stays open: nothing was dismissed, waived or weakened, and Core was
+not changed.
+
+**Mismatch A: `L9.CI.MANDATORY_FINDINGS_ABSENT`. Classification: genuine
+divergence. Assurance is correct by the semantics it owns, and Core's canary
+applies a different, Core-owned policy.**
+
+- *Governing control:* `L9.CI.MANDATORY_FINDINGS_ABSENT`, at
+  `controls/ci/mandatory-findings.yaml:35-41` and the embedded copy at
+  `src/l9_assurance/protocol/release-zero/controls/ci/mandatory-findings.yaml:35-41`.
+  It sets `evaluation.type: no-matching-findings` with
+  `mandatoryFindingSeverities: [critical, high]`.
+  `src/l9_assurance/controls/evaluate.py:149-165` fails the control on any
+  `open` finding at those severities.
+- *Semantics source:* Assurance owns this policy. The producer contract says
+  the same at `l9-ci-sdk@7de738e9` `l9_ci/integration/observation.py:286-287`:
+  "All canonical findings are retained. Assurance owns the policy that decides
+  which severities are mandatory." The SDK projects every finding with
+  `disposition: open` (line 328) and carries Core's rule mode only as opaque
+  `metadata.classification`.
+- *Evidence:* two `high` Semgrep findings
+  `python.lang.security.audit.dangerous-subprocess-use-tainted-env-args`, both
+  with `disposition: open`:
+  - `l9-ci-core@eededd3a` `.github/actions/validate-bundle/validate.py:74`, a
+    `subprocess.run(command, check=False)`. The same line is still present on
+    Core main `4f31153b`.
+  - `.github/actions/run-repository-verification/run.py:1288-1300`.
+- *Why Core's verdict was success:* Core's Semgrep policy
+  `.github/actions/resolve-governance/semgrep-policy.yaml:18-21` maps this rule
+  to `policy_key: actions.env-sourced-argv` with `mode: advisory`, so the
+  canary scan does not block on it. The findings carry that classification
+  (`mode: advisory`, `resolution_status: explicit`).
+- *Call-site taint trace (Core main `7f4c764f`): neither site is tainted.*
+  - `validate-bundle/validate.py:74`:
+    - `L9_EXECUTABLE` comes only from `steps.sdk.outputs.executable`, which
+      is Core's hash-locked `provision-sdk`. All 8 callers in 7 workflows use
+      that source, and `validate_executable` checks it is an absolute,
+      executable path.
+    - `L9_BUNDLE` is a Core runtime path. `validate_bundle` confines it to
+      `GITHUB_WORKSPACE` and requires it to exist.
+    - `L9_MINIMUM_SDK_VERSION` is a `workflow_call` input set by the calling
+      workflow's author (`normalize-semgrep-report.yml:137,199`).
+    - The arguments are passed as a list, with no shell.
+  - `run-repository-verification/run.py:1288-1300`:
+    - The command is `sys.executable -I` with a fixed tool path
+      (`TEST_SCOPE_TOOL`, line 925).
+    - `--base` comes from the runner's event payload and is accepted only if
+      it matches `^[0-9a-f]{40}$` (`_FULL_SHA`, line 178; lines 1180-1214).
+    - The arguments are passed as a list, with no shell.
+- *Status: open policy divergence, owned by the CI CTO and the operator.*
+  There is no call-site defect to fix. Assurance's policy treats a `high`
+  finding as mandatory, while Core classifies this rule as advisory under
+  `actions.env-sourced-argv`. Neither side is changed here: Core's policy mode
+  stays as it is, no `nosemgrep` was added, and Assurance's policy is not
+  weakened. The control's governed waiver (`repository-owner` +
+  `security-owner`, up to 7 days) is available to its owners. Using it is
+  their decision, not a step taken here.
+
+**Mismatch B: `L9.CI.REPOSITORY_METADATA`. Classification: Core defect.
+Core's canary emits a check for a contract Core never adopted. Assurance is
+correct.**
+
+- *Governing control:* `L9.CI.REPOSITORY_METADATA`, at
+  `controls/ci/repository-metadata.yaml:35-37`
+  (`evaluation.type: all-requirements-satisfied`; `waiver.allowed: false`).
+  It maps the producer's `failed` to `CONTROL_POSITIVE_FAILURE`.
+- *Semantics source:* the check `l9.repository-metadata` is owned by
+  `l9-ci-sdk` (`registry/checks.yaml:5-9`). The SDK projector
+  (`l9-ci-sdk@7de738e9` `l9_ci/commands/observations.py:348-460`) passes only
+  when the committed `MANIFEST.md` equals the manifest derived from the tree.
+  A missing manifest compares `None` against the rendered manifest and yields
+  `failed`. SDK ADR 0009 makes manifest adoption opt-in: "Downstream consumers
+  adopt by copying the workflow".
+- *Evidence:* the failure was reproduced locally with SDK `7de738e9` against a
+  clean checkout of `l9-ci-core@eededd3a`, using `--tracked-only` exactly as
+  `promotion-canary.yml:4460` does. The result was `failed`, and the
+  `MANIFEST.md` artifact digest `99e2143b…` equals the hosted observation's.
+  `l9-ci-core` tracks no `MANIFEST.md` at `eededd3a` or at main `4f31153b`.
+- *Why Core's verdict was success:* Core runs no manifest gate. Core's success
+  is therefore silence on this check, not agreement with it.
+- *Root:* the Core emitter. Core's shadow `obs_metadata` step is defined in
+  `central-semgrep.yml` and rendered into `nightly-sink.yml` and
+  `promotion-canary.yml`. It projects the check for every scanned repository.
+  The SDK projector cannot tell whether a repository adopted the contract, and
+  the Assurance consumer maps `failed` correctly.
+- *Root fix:* Core commit `0c6c283525a9b9ef28f04345b3ce9e9d76e5876b` on
+  `l9-ci-core` branch `fix/canary-metadata-adoption`, one commit on main
+  `7f4c764f`. When the revision tracks no `MANIFEST.md`, the step now emits a
+  declared absence instead of running the projector. Repositories that adopted
+  the contract are projected exactly as before, and an absence is
+  indeterminate in Assurance, never a pass.
+  - *Test:* `tests/workflows/test_assurance_shadow_observations.py::
+    test_metadata_for_a_repository_without_a_manifest_is_a_declared_absence`
+    fails without the change.
+  - *Results:* 278 passed and 1 skipped (no `bandit` on PATH) across the
+    shadow, canary and sink suites.
+  - *Publication:* pending, because the publish gate's overlap check against
+    Core #509 is confined to rendered outputs.
+
+## CodeQL alerts on `cross-repo-sdk.yml` (left open for the operator)
+
+At #62 head `913d668`, CodeQL check run 148741504129 reports 2 high alerts:
+"Cache Poisoning via execution of untrusted code".
+
+**(a) Query trace.**
+
+- *Query:* CodeQL Actions query `actions/cache-poisoning/poisonable-step`
+  (`actions/ql/src/Security/CWE-349/CachePoisoningViaPoisonableStep.ql`).
+- *Source:* `steps.sdk.outputs.ref`. It is written at
+  `.github/workflows/cross-repo-sdk.yml:97` and consumed by the checkout at
+  `:100-106` (`ref: ${{ steps.sdk.outputs.ref }}` at `:104`).
+- *Sinks:*
+  - Alert 1, `:122-127`: `pip install ./ ./.l9-ci-sdk` builds the checked-out
+    SDK.
+  - Alert 2, `:138-141`: `python -m pytest -q tests/cross_repo` imports it.
+- *Events:* `schedule` (`:20`) and `workflow_dispatch` (`:24`), which the
+  query models as externally triggerable.
+- *Why the checkout counts as untrusted:* the classification comes from the
+  `ActionsMutableRefCheckout` heuristic in `UntrustedCheckoutQuery.qll`. It
+  treats any step output whose name matches `.*(head|branch|ref).*` as a
+  pull-request head ref. No modelled remote flow source reaches it.
+- *Code flows:* not retrievable here. This session's code-scanning API returns
+  403 "Resource not accessible by integration". The trace above is taken from
+  the check-run annotations and the query source.
+
+**(b) Trust boundary of the checkout on those events.**
+
+- *Revision:* `push`, `schedule` and `workflow_dispatch` run only the
+  `core-pin` leg (`:55`). That revision is Core's admitted
+  `default.revision`, read from `l9-ci-core@main` `.l9/sdk-compatibility.yaml`
+  (`:79`). It is checked to be a full 40-hex SHA, and the job fails closed
+  otherwise.
+- *No pull-request input:* `workflow_dispatch` takes no input, and no
+  `pull_request`-derived ref reaches these legs. SDK `main` runs only on
+  `pull_request` (`:55`).
+- *Permissions:* `permissions: contents: read` (`:26-27`), and
+  `persist-credentials: false` on every checkout (`:60`, `:70`, `:106`).
+- *Cache:* none (`:112-113`).
+
+**Dismissal.** Dismissing these two alerts as "false positive" was approved
+by an operator decision in chat on 2026-12-09, relayed by the CI CTO. This
+session cannot perform it because the code-scanning API returns 403, so it is
+left to the operator. Nothing is suppressed globally, and no query
+configuration or exclusion is changed.
 
 ## Observability Core
 
