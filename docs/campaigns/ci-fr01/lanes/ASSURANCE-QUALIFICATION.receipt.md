@@ -9,7 +9,8 @@ compatibility failure exists at that revision, so no runtime code changed.
 The scheduled seam proved SDK `main` only. This lane adds a leg that reads
 Core's pin at run time, so the revision that produces Core's observations is
 now proven every day. Two Harness production prerequisites are satisfied with
-evidence. Shadow parity was measured on one Core run and shows two mandatory
+evidence. Prerequisite 1 is satisfied by operator approval (D-011) and
+prerequisite 2 by hosted CI. Shadow parity was measured on one Core run and shows two mandatory
 mismatches. Three prerequisites are parked with named blockers.
 
 ## Revisions
@@ -89,7 +90,7 @@ The prerequisites are listed in [`docs/operations/authority-promotion.md`](../..
 
 | # | Prerequisite | State | Evidence or blocker |
 |---|---|---|---|
-| 1 | Approved `l9-ci-sdk` version and build identity | **Satisfied (version), Unknown (build)** | D-009 trusts `>=2.0.0 <3.0.0`, and Core's pin reports 2.0.0, which is admitted with `producerTrust` 1.0. A build identity approved by the Assurance release owner is not recorded. Core's exact-revision pin is Core's admission, not Assurance's. Owner: Assurance release owner (operator). Smallest unblocker: a decision-log entry that approves `7de738e9` or a build-identity rule. |
+| 1 | Approved `l9-ci-sdk` version and build identity | **Satisfied (operator approval, D-011)** | D-009 trusts `>=2.0.0 <3.0.0`. D-011 records the release owner's approval of build `7de738e9d33193f2ca72bbd6f8de4d1b92f5011c` (2.0.0) in the operator's own [comment on #62](https://github.com/Quantum-L9/l9-assurance/pull/62#issuecomment-7566272623) (2026-12-09 21:23:29 UTC). Seam evidence: the `core-pin` leg on #62 ([job 148672792325](https://github.com/Quantum-L9/l9-assurance/actions/runs/48407253150/job/148672792325)) and dispatched run 48396321451. |
 | 2 | Hosted CI on protected branches | **Satisfied for `main`** | Ruleset 21895545, "L9 canonical CI required", is active and requires `Analyze (central Core)`. Hosted `ci.yml` [run 45546914590](https://github.com/Quantum-L9/l9-assurance/actions/runs/45546914590) on `42fd8d57` succeeded, and so did the seam run above. Classic branch protection is absent (404). The ruleset is the active gate. |
 | 3 | Shadow-mode parity with no unresolved mandatory mismatch (UNKNOWN-003) | **Measured: mandatory mismatch, remains open** | See [Shadow parity](#shadow-parity-one-core-run) below. One Core `promotion-canary` run was evaluated, and Core and Assurance disagree on two mandatory controls. The mismatch is recorded here, not reconciled, because reconciling it would change Core's gating or Assurance's policy, which is outside this lane. Owner: CTO, to assign the Core gating / Assurance policy owner. Smallest unblocker: a decision on whether `l9.mandatory-findings` errors and an `l9.repository-metadata` execution failure should fail Core's canary scan, or whether the Assurance controls are misapplied to canary scans. |
 | 4 | Tested rollback | **Parked** | No rollback test or runbook exists in this repository (grep for `rollback` matches only the prerequisite list). Owner: Assurance release owner. Smallest unblocker: a recorded rollback drill. Building one is out of scope here because it would be a new feature. |
