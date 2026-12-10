@@ -2,10 +2,11 @@
 
 Generated from the Python-authoritative source tree. Dependencies, build output, caches, temporary files, Git metadata, and nested archives are excluded.
 
-Tracked release files: **264**
+Tracked release files: **267**
 
 ```text
 l9-assurance/
+  .github/CODEOWNERS
   .github/dependabot.yml
   .github/governance/execution-profiles.yaml
   .github/governance/promotion-policy.yaml
@@ -13,6 +14,7 @@ l9-assurance/
   .github/governance/quality-thresholds.yaml
   .github/governance/rule-modes.yaml
   .github/governance/waivers.yaml
+  .github/pull_request_template.md
   .github/workflows/ci.yml
   .github/workflows/cross-repo-sdk.yml
   .github/workflows/deep-plan.yml
@@ -60,6 +62,7 @@ l9-assurance/
   docs/adr/ADR-0003-l9-metadata-and-bounded-replay.md
   docs/campaigns/ci-fr01/lanes/ASSURANCE-QUALIFICATION.md
   docs/campaigns/ci-fr01/lanes/ASSURANCE-QUALIFICATION.receipt.md
+  docs/campaigns/cic-convergence-12-10/L4-FLEET-PRS.md
   docs/constellation-v0.1.md
   docs/decisions/verdicts.md
   docs/legacy/README.md
