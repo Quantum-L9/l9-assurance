@@ -55,12 +55,12 @@ jobs:
         sdk: ${{ fromJSON(github.event_name == 'pull_request' && '["core-pin","main"]' || '["core-pin"]') }}
     steps:
       - name: Check out assurance
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
 
       - name: Check out Core's SDK compatibility pin
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Quantum-L9/l9-ci-core
           ref: main
@@ -98,7 +98,7 @@ jobs:
           echo "SDK leg ${LEG}: ${ref}" >> "${GITHUB_STEP_SUMMARY}"
 
       - name: Check out l9-ci-sdk
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Quantum-L9/l9-ci-sdk
           ref: ${{ steps.sdk.outputs.ref }}
