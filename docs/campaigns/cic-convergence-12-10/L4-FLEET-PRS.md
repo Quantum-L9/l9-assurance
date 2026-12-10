@@ -52,5 +52,25 @@ now ignores `Quantum-L9/l9-ci-core*`, so these bumps do not recur.
 | l9-ci-debt-resolver#74 | `a7021eb` | updated from main | the Nov-18 run failed Core repository verification (`failure contract`); main now carries the make-v2 contract; local `test-fast` passes 247 tests |
 | l9-ci-debt-resolver#100 | `e32a82a` | blocked on #74, then `@dependabot recreate` | the group bumps mypy 2.3.0→2.4.1 against Core's toolchain lock (`tests/contracts/test_mypy_pin.py`, run 48212197108). The managed render in #74 ignores mypy and ruff, so a recreate yields pyyaml only |
 | l9-ci-debt-lsp#106 | `2395cf7` | ready-to-merge | all checks green, `clean` |
-| l9-ci-sdk#165 | `955e21f` | repair prepared, routing pending | tracked `MANIFEST.md` is stale after the added report (job 147970258629). The regeneration is refused by the Cursor-Governance footprint check; raised to the CTO |
-| l9-ci-sdk#169 | `32953e3` | same as #165 | same cause, same checks |
+| l9-ci-sdk#165 | `955e21f` | repaired by stacked child #175 | tracked `MANIFEST.md` is stale after the added report (job 147970258629). The footprint check refuses the regeneration on the lane branch, so #175 (base: #165's branch) carries main merged in plus the regenerated `MANIFEST.md`. #175 must merge into #165's branch before #165 merges |
+| l9-ci-sdk#169 | `32953e3` | repaired by stacked child #176 | same cause and the same route as #165 |
+
+## Decisions resolved without escalation (L9-AUTONOMY-001)
+
+- Core pin bumps closed rather than merged: the evidence (main pins `0894c11`, a descendant of `48514e0`) decides it, and per repository the bumps land consistently (none).
+- #56 superseded rather than repaired in place: the publication footprint check (`first_publication_gate.py` `_scope_expanding_files`) refuses derived files outside a PR's footprint, and the seeder branch has no lane, so a superseding PR loses no lane identity.
+- resolver#100 sequenced behind #74: Core's toolchain lock owns the mypy pin, and the managed Dependabot render in #74 already excludes mypy and ruff, so configuration removes the defect without code.
+- SDK #165/#169 repaired by the gate's own stacked-child route: it is sanctioned and reversible, and it keeps the owning lanes' PRs intact.
+
+## Escalations
+
+- CTO-QUESTION: whether the stacked-child route for SDK #165/#169 stands, or Cursor-Governance's `is_generated_path` should cover consumer-declared derived manifests (`MANIFEST.md`, `.l9/L9_META.jsonl`, `FINAL_TREE.md`). This crosses into another repository's gate, so investigation cannot settle it.
+
+## Foundation semantics applied
+
+- L9-OWNER-001: the mypy version is owned by Core's toolchain lock, not by the consumer's Dependabot group.
+- L9-UNKNOWN-001: the Brief-SHA256 is stated with its byte-identity caveat rather than asserted as matching.
+
+## Semantic gaps
+
+- The publication footprint check has no notion of a consumer repository's derived manifests. A PR that adds a file the manifest must list therefore cannot be repaired in place.
