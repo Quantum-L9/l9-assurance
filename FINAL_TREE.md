@@ -2,7 +2,7 @@
 
 Generated from the Python-authoritative source tree. Dependencies, build output, caches, temporary files, Git metadata, and nested archives are excluded.
 
-Tracked release files: **273**
+Tracked release files: **272**
 
 ```text
 l9-assurance/
@@ -18,7 +18,6 @@ l9-assurance/
   .github/workflows/ci.yml
   .github/workflows/cross-repo-sdk.yml
   .github/workflows/deep-plan.yml
-  .github/workflows/l9-analysis.yml
   .github/workflows/l9-lint-test.yml
   .gitignore
   .l9/L9_META.jsonl
