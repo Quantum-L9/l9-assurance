@@ -2,7 +2,7 @@
 
 Generated from the Python-authoritative source tree. Dependencies, build output, caches, temporary files, Git metadata, and nested archives are excluded.
 
-Tracked release files: **271**
+Tracked release files: **273**
 
 ```text
 l9-assurance/
@@ -22,6 +22,7 @@ l9-assurance/
   .github/workflows/l9-lint-test.yml
   .gitignore
   .l9/L9_META.jsonl
+  .l9/release.json
   .l9/repo-spec.yaml
   .l9/repo-workflow.json
   .pre-commit-config.yaml
@@ -63,6 +64,7 @@ l9-assurance/
   docs/campaigns/ci-fr01/lanes/ASSURANCE-QUALIFICATION.md
   docs/campaigns/ci-fr01/lanes/ASSURANCE-QUALIFICATION.receipt.md
   docs/campaigns/cic-convergence-12-10/L4-FLEET-PRS.md
+  docs/campaigns/rem-ci-meta-topo/lanes/ENROLL-5-l9-assurance.md
   docs/campaigns/rem-ci-meta-topo/lanes/R-ASSUR-F1.md
   docs/campaigns/rem-ci-meta-topo/lanes/R-ASSUR-F2.md
   docs/constellation-v0.1.md

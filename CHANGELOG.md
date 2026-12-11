@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.1.1 - Unreleased
+## 2.1.1 - 2026-12-11
 
 - Admitted `sdkVersion` on artifact references so `l9-ci-sdk` finding-carrying observations pass the schema gate, keeping `unevaluatedProperties: false` (D-010).
 - Activated `l9-ci-sdk` producer trust for `>=2.0.0 <3.0.0`, resolving UNKNOWN-001 (D-009).
