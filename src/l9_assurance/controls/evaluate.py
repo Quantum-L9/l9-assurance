@@ -48,7 +48,8 @@ def _assess_requirements(
         minimum = requirement["cardinality"]["minimum"]
         maximum = requirement["cardinality"]["maximum"]
         if len(matches) < minimum or len(matches) > maximum:
-            status = "indeterminate"
+            if status != "fail":
+                status = "indeterminate"
             missing = missing or len(matches) < minimum
             reasons.append(
                 (
