@@ -55,36 +55,29 @@ def evaluate(
             ),
             None,
         )
-        if blocked is not None:
-            unknown = _create_unknown(
-                control,
-                "external-dependency",
-                f"Dependency {blocked['id']} did not complete successfully.",
-            )
-            unknowns.append(unknown)
-            result = _control_result(
-                control,
-                "indeterminate",
-                evaluation_time,
-                [],
-                [],
-                [unknown["unknownId"]],
-                [("CONTROL_EVIDENCE_MISSING", f"dependency {blocked['id']} is unresolved")],
-            )
-            results.append(result)
-            by_control[control["id"]] = result
-            continue
-
-        effective = deepcopy(control)
-        if effective["evaluation"]["type"] == "no-matching-findings":
-            effective["evaluation"]["mandatoryFindingSeverities"] = list(
-                resolved_policy["mandatoryFindingSeverities"]
-            )
-        assessment = assess_control(effective, evidence, subject)
-        status = assessment["status"]
         waiver_refs: list[str] = []
         unknown_refs: list[str] = []
-        reasons = [(item["code"], item["message"]) for item in assessment["reasons"]]
+        if blocked is not None:
+            # A blocked dependency leaves this control unresolved. It is reduced
+            # through the same policy unknownHandling as every other unresolved
+            # control below, never recorded as a bare indeterminate.
+            status = "indeterminate"
+            evidence_refs: list[str] = []
+            reasons = [("CONTROL_EVIDENCE_MISSING", f"dependency {blocked['id']} is unresolved")]
+            unknown_category = "external-dependency"
+            unknown_description = f"Dependency {blocked['id']} did not complete successfully."
+        else:
+            effective = deepcopy(control)
+            if effective["evaluation"]["type"] == "no-matching-findings":
+                effective["evaluation"]["mandatoryFindingSeverities"] = list(
+                    resolved_policy["mandatoryFindingSeverities"]
+                )
+            assessment = assess_control(effective, evidence, subject)
+            status = assessment["status"]
+            evidence_refs = list(assessment["evidenceRefs"])
+            reasons = [(item["code"], item["message"]) for item in assessment["reasons"]]
+            unknown_category = assessment.get("unknownCategory", "other")
+            unknown_description = f"Control {control['id']} could not be established."
 
         if status == "fail":
             waiver = find_active_waiver(
@@ -111,11 +104,7 @@ def evaluate(
                     )
                 )
             elif handling != "ignore":
-                unknown = _create_unknown(
-                    control,
-                    assessment.get("unknownCategory", "other"),
-                    f"Control {control['id']} could not be established.",
-                )
+                unknown = _create_unknown(control, unknown_category, unknown_description)
                 unknowns.append(unknown)
                 unknown_refs.append(unknown["unknownId"])
 
@@ -123,7 +112,7 @@ def evaluate(
             control,
             status,
             evaluation_time,
-            assessment["evidenceRefs"],
+            evidence_refs,
             waiver_refs,
             unknown_refs,
             reasons,

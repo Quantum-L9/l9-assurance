@@ -2,7 +2,7 @@
 
 Generated from the Python-authoritative source tree. Dependencies, build output, caches, temporary files, Git metadata, and nested archives are excluded.
 
-Tracked release files: **269**
+Tracked release files: **271**
 
 ```text
 l9-assurance/
@@ -64,6 +64,7 @@ l9-assurance/
   docs/campaigns/ci-fr01/lanes/ASSURANCE-QUALIFICATION.receipt.md
   docs/campaigns/cic-convergence-12-10/L4-FLEET-PRS.md
   docs/campaigns/rem-ci-meta-topo/lanes/R-ASSUR-F1.md
+  docs/campaigns/rem-ci-meta-topo/lanes/R-ASSUR-F2.md
   docs/constellation-v0.1.md
   docs/decisions/verdicts.md
   docs/legacy/README.md
@@ -267,6 +268,7 @@ l9-assurance/
   tests/unit/test_canonical.py
   tests/unit/test_cli.py
   tests/unit/test_control_requirement_reduction.py
+  tests/unit/test_dependency_unknown_handling.py
   tests/unit/test_harness_record_is_not_evidence.py
   tests/unit/test_observation_identity_integrity.py
   tests/unit/test_policy.py
