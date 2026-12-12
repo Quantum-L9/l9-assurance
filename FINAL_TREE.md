@@ -2,7 +2,7 @@
 
 Generated from the Python-authoritative source tree. Dependencies, build output, caches, temporary files, Git metadata, and nested archives are excluded.
 
-Tracked release files: **272**
+Tracked release files: **280**
 
 ```text
 l9-assurance/
@@ -75,6 +75,8 @@ l9-assurance/
   docs/producers/l9-ci-sdk.md
   docs/profiles/pull-request.md
   docs/protocol/README.md
+  docs/qualification/ASSURANCE-QUAL-2026-12-12.lane.md
+  docs/qualification/ASSURANCE-QUAL-2026-12-12.md
   docs/release-v0.1.md
   docs/reviews/HARNESS_2_0_4_COMPATIBILITY.md
   docs/reviews/PYTHON_RUNTIME_MIGRATION_REVIEW.md
@@ -260,6 +262,12 @@ l9-assurance/
   tests/cross_repo/test_repository_metadata_control.py
   tests/cross_repo/test_sdk_assurance_observation.py
   tests/cross_repo/test_sdk_validation_control.py
+  tests/fixtures/qualification/core-canary-48916481816/observations/mandatory-findings.json
+  tests/fixtures/qualification/core-canary-48916481816/observations/sdk-validation.json
+  tests/fixtures/qualification/core-canary-48916481816/subject.json
+  tests/fixtures/qualification/core-canary-48921825258/observations/mandatory-findings.json
+  tests/fixtures/qualification/core-canary-48921825258/observations/sdk-validation.json
+  tests/fixtures/qualification/core-canary-48921825258/subject.json
   tests/integration/test_cli_outputs.py
   tests/integration/test_engine.py
   tests/performance/test_performance.py
