@@ -1,0 +1,26 @@
+[
+  {
+    "digest": "sha256:e476d1190fdb4251d2080f80d4e78c6c3bc57d724dc5e5a4b946c38e062b2139",
+    "expired": false,
+    "expires_at": "2026-12-27T08:52:23Z",
+    "id": 16665846997,
+    "name": "l9-assurance-observations-shadow-nightly-quantum-l9-l9-ci-sdk-1",
+    "size_in_bytes": 4993
+  },
+  {
+    "digest": "sha256:538559dd42b98e0fcbd1685eaecbe039f642be175e3f4ee7a67f0ee440024859",
+    "expired": false,
+    "expires_at": "2026-12-27T08:52:26Z",
+    "id": 16665292979,
+    "name": "l9-assurance-observations-shadow-nightly-quantum-l9-l9-harness-1",
+    "size_in_bytes": 3785
+  },
+  {
+    "digest": "sha256:745de8583d6f2b6b6241b36daa573135b826d9079ee13d0660a61bab3ccf3318",
+    "expired": false,
+    "expires_at": "2026-12-27T08:52:15Z",
+    "id": 16665078913,
+    "name": "l9-assurance-observations-shadow-nightly-quantum-l9-seo-bot-1",
+    "size_in_bytes": 2280
+  }
+]

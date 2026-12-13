@@ -1,0 +1,32 @@
+{
+  "archives": {
+    "16665078913": "sha256:745de8583d6f2b6b6241b36daa573135b826d9079ee13d0660a61bab3ccf3318",
+    "16665292979": "sha256:538559dd42b98e0fcbd1685eaecbe039f642be175e3f4ee7a67f0ee440024859",
+    "16665846997": "sha256:e476d1190fdb4251d2080f80d4e78c6c3bc57d724dc5e5a4b946c38e062b2139"
+  },
+  "description": "A genuine slice of Quantum-L9/l9-ci-core run 49089340838 attempt 1 (Nightly findings sink (Core), schedule), as scripts/shadow_consume.py fetch wrote it: run.json, jobs.json and artifacts.json as the REST API returned them (fields the consumer reads), plan-job.txt as the Plan job log (job 151002054050). Three of the run's 29 shadow-observation artifacts are kept as their extracted members, byte for byte; the archives themselves are not committed (this repository carries no archives), so artifacts.json keeps GitHub's reported digests and the zip sha256 each archive had on retrieval.",
+  "files": {
+    "artifacts.json": "sha256:367e3f930cd362f77b9e523ad45bc68d87b566b2b88639d3bc9ed91bb6ad7443",
+    "jobs.json": "sha256:bdce4e389175193d2cbe4e19cc03f834e22806624a37b40a8abc7969ad1173a8",
+    "observations/16665078913/mandatory-findings.json": "sha256:d90e45628736eb1c823ebc1ee46104cc409a86512e3b98d8648aaff747e36098",
+    "observations/16665078913/repository-metadata.json": "sha256:08d3e85113c8b5cd4bd4be98d3962d7c075f6cb518d0dc68a63e2948a59d4eaf",
+    "observations/16665078913/sdk-validation.json": "sha256:18187c423fafc3c9985908ef0d89965fcb1efc4fede21792e9e17c97001125ca",
+    "observations/16665292979/mandatory-findings.json": "sha256:2cff788b680510132e7a54be731580612d520d1d66f0151460a9e456a41b270c",
+    "observations/16665292979/repository-metadata.json": "sha256:6c6047866fe02d4e010cc08f8c2ed834c7d3ba98931a97de78d6173ae749a03a",
+    "observations/16665292979/sdk-validation.json": "sha256:99e6fd4eb429270fa474f217f88da9d0a48dff3c54d1cd2c8febdd0e2c34ebea",
+    "observations/16665846997/mandatory-findings.json": "sha256:c37ac46562456f3e4d7237511a9e3feb2a3b25c47dd9371c87e78f63579e1a47",
+    "observations/16665846997/repository-metadata.json": "sha256:a28986dc0777fd0c6a557d636a3e1312f30c67e343fe919c9371be4433b851e3",
+    "observations/16665846997/sdk-validation.json": "sha256:b2dff5a52d317fd21321f2ec3c11f4d5d6b0db177bac493056ac8ed98cdef495",
+    "plan-job.txt": "sha256:b1d450de4c922f67cb9cb79a56129a795e1ae45dbd4fc51ada1a42f5322942c3",
+    "run.json": "sha256:2ab1e0d0fc130596c88c976062b95a1f00ea2e4a8f948a9aca9243c79bd4aebb"
+  },
+  "schema": "l9.assurance.evidence-fixture-provenance/v1",
+  "source": {
+    "event": "schedule",
+    "head_sha": "afbaa1aab457683d71fa75f3dd9543b7eafaebed",
+    "repository": "Quantum-L9/l9-ci-core",
+    "run_attempt": 1,
+    "run_id": 49089340838,
+    "workflow": ".github/workflows/nightly-sink.yml"
+  }
+}

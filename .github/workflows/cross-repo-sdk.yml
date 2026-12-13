@@ -139,3 +139,83 @@ jobs:
         env:
           L9_CROSS_REPO_SDK_REQUIRED: '1'
         run: python -m pytest -q tests/cross_repo
+
+  # Shadow consumption of the evidence Core already produces
+  # (CI-ASSURANCE-ACTIVATION-2026-12-13, WP5). Core's scheduled "Nightly
+  # findings sink (Core)" uploads one SDK observation artifact per planned
+  # repository; this job evaluates the latest completed scheduled run's
+  # artifacts with the released evaluator and reports agreement, disagreement,
+  # missing evidence, invalid evidence and malfunction per subject
+  # (scripts/shadow_consume.py). It reruns no scan, test or lint, and it reads
+  # only: Core is public, so the job's own read-only token suffices. Advisory:
+  # not a required check, and no verdict changes Core's CI result. The job is
+  # red only when the collector cannot run or the evaluator malfunctions.
+  #
+  # The schedule runs before Core's nightly sink (08:51 UTC), so each run
+  # consumes the previous night. Not on push: a merge to main does not change
+  # the evidence. The pull-request run is the change's own execution witness.
+  shadow-nightly:
+    name: Shadow-evaluate Core's nightly observations (advisory)
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    env:
+      # The released evaluator (l9-assurance v2.1.1, tag object 59578ab8),
+      # never the revision under test: the decision must come from the
+      # evaluator that is actually released.
+      ASSURANCE_RELEASE: 3ed260355a13c8bd40886fc833bf2bb1fef8cc4d
+    steps:
+      - name: Check out the consumer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Check out the released evaluator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.ASSURANCE_RELEASE }}
+          path: .l9-assurance-release
+          persist-credentials: false
+
+      - name: Install Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+
+      - name: Install the released evaluator
+        run: |
+          python -m venv "${RUNNER_TEMP}/assurance-release"
+          "${RUNNER_TEMP}/assurance-release/bin/pip" install --disable-pip-version-check --quiet ./.l9-assurance-release
+          test "$(git -C .l9-assurance-release rev-parse HEAD)" = "${ASSURANCE_RELEASE}"
+          echo "evaluator: l9-assurance at ${ASSURANCE_RELEASE}" >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Fetch the latest completed scheduled nightly run
+        id: fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          layout="$(python scripts/shadow_consume.py fetch --layout "${RUNNER_TEMP}/shadow-layout")"
+          echo "layout=${layout}" >> "${GITHUB_OUTPUT}"
+
+      - name: Evaluate, verify and replay each subject
+        env:
+          LAYOUT: ${{ steps.fetch.outputs.layout }}
+        run: |
+          python scripts/shadow_consume.py evaluate \
+            --layout "${LAYOUT}" \
+            --assurance "${RUNNER_TEMP}/assurance-release/bin/l9-assurance" \
+            --output "${RUNNER_TEMP}/shadow-out" > "${RUNNER_TEMP}/shadow-summary.md"
+          cat "${RUNNER_TEMP}/shadow-summary.md" >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Publish the shadow decisions
+        if: always() && steps.fetch.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: l9-assurance-shadow-consumption-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/shadow-out
+            ${{ steps.fetch.outputs.layout }}
+          if-no-files-found: error
