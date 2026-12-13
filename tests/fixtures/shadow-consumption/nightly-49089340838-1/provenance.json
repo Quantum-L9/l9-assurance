@@ -17,8 +17,12 @@
     "observations/16665846997/mandatory-findings.json": "sha256:c37ac46562456f3e4d7237511a9e3feb2a3b25c47dd9371c87e78f63579e1a47",
     "observations/16665846997/repository-metadata.json": "sha256:a28986dc0777fd0c6a557d636a3e1312f30c67e343fe919c9371be4433b851e3",
     "observations/16665846997/sdk-validation.json": "sha256:b2dff5a52d317fd21321f2ec3c11f4d5d6b0db177bac493056ac8ed98cdef495",
-    "plan-job.txt": "sha256:b1d450de4c922f67cb9cb79a56129a795e1ae45dbd4fc51ada1a42f5322942c3",
+    "plan-job.txt": "sha256:7368ffb147bd14eb778d3f06cac263a246efff7019d2e8b109ee3b403067fc29",
     "run.json": "sha256:2ab1e0d0fc130596c88c976062b95a1f00ea2e4a8f948a9aca9243c79bd4aebb"
+  },
+  "planJobLogAsFetched": {
+    "note": "The Plan job log as the REST API returned it. The committed plan-job.txt is that log with trailing whitespace removed by this repository's trailing-whitespace pre-commit hook; no line content changed.",
+    "sha256": "sha256:b1d450de4c922f67cb9cb79a56129a795e1ae45dbd4fc51ada1a42f5322942c3"
   },
   "schema": "l9.assurance.evidence-fixture-provenance/v1",
   "source": {
