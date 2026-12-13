@@ -2,7 +2,7 @@
 
 Generated from the Python-authoritative source tree. Dependencies, build output, caches, temporary files, Git metadata, and nested archives are excluded.
 
-Tracked release files: **297**
+Tracked release files: **281**
 
 ```text
 l9-assurance/
@@ -161,7 +161,6 @@ l9-assurance/
   scripts/generate_inventory.py
   scripts/generate_l9_meta.py
   scripts/repository_files.py
-  scripts/shadow_consume.py
   scripts/sync_protocol_bundle.py
   scripts/validate_boundaries.py
   scripts/validate_completeness.py
@@ -270,23 +269,8 @@ l9-assurance/
   tests/fixtures/qualification/core-canary-48921825258/observations/mandatory-findings.json
   tests/fixtures/qualification/core-canary-48921825258/observations/sdk-validation.json
   tests/fixtures/qualification/core-canary-48921825258/subject.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/artifacts.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/jobs.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/observations/16665078913/mandatory-findings.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/observations/16665078913/repository-metadata.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/observations/16665078913/sdk-validation.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/observations/16665292979/mandatory-findings.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/observations/16665292979/repository-metadata.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/observations/16665292979/sdk-validation.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/observations/16665846997/mandatory-findings.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/observations/16665846997/repository-metadata.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/observations/16665846997/sdk-validation.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/plan-job.txt
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/provenance.json
-  tests/fixtures/shadow-consumption/nightly-49089340838-1/run.json
   tests/integration/test_cli_outputs.py
   tests/integration/test_engine.py
-  tests/integration/test_shadow_consume.py
   tests/performance/test_performance.py
   tests/replay/test_replay.py
   tests/security/test_protocol_bundle.py
