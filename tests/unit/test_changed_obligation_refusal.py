@@ -69,9 +69,7 @@ def test_revoked_check_version_is_not_admitted(
     )
     entry["revoked_versions"] = [tests["check"]["version"]]
 
-    report = AssuranceEngine(config, clock=lambda: CLOCK).admit(
-        subject, [tests], received_at=CLOCK
-    )
+    report = AssuranceEngine(config, clock=lambda: CLOCK).admit(subject, [tests], received_at=CLOCK)
 
     assert report["accepted"] == []
     assert report["rejectedCount"] == 1
