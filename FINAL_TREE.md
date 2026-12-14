@@ -2,7 +2,7 @@
 
 Generated from the Python-authoritative source tree. Dependencies, build output, caches, temporary files, Git metadata, and nested archives are excluded.
 
-Tracked release files: **281**
+Tracked release files: **282**
 
 ```text
 l9-assurance/
@@ -276,6 +276,7 @@ l9-assurance/
   tests/security/test_protocol_bundle.py
   tests/security/test_security.py
   tests/unit/test_canonical.py
+  tests/unit/test_changed_obligation_refusal.py
   tests/unit/test_cli.py
   tests/unit/test_control_requirement_reduction.py
   tests/unit/test_dependency_unknown_handling.py
