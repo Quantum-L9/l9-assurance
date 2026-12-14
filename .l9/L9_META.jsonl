@@ -1,4 +1,3 @@
-{"L9_META":{"artifact_type":"documentation","authority":"supporting","generated":false,"owner_layer":"governance","release":"2.1.1","repository":"Quantum-L9/l9-assurance","schema":"l9.file-meta/v1"},"path":".cursor/governance/CANONICAL_LAW.md"}
 {"L9_META":{"artifact_type":"ci_workflow","authority":"supporting","generated":false,"owner_layer":"hosted_validation","release":"2.1.1","repository":"Quantum-L9/l9-assurance","schema":"l9.file-meta/v1"},"path":".github/CODEOWNERS"}
 {"L9_META":{"artifact_type":"ci_workflow","authority":"supporting","generated":false,"owner_layer":"hosted_validation","release":"2.1.1","repository":"Quantum-L9/l9-assurance","schema":"l9.file-meta/v1"},"path":".github/dependabot.yml"}
 {"L9_META":{"artifact_type":"ci_workflow","authority":"supporting","generated":false,"owner_layer":"hosted_validation","release":"2.1.1","repository":"Quantum-L9/l9-assurance","schema":"l9.file-meta/v1"},"path":".github/governance/execution-profiles.yaml"}
