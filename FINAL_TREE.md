@@ -2,7 +2,7 @@
 
 Generated from the Python-authoritative source tree. Dependencies, build output, caches, temporary files, Git metadata, and nested archives are excluded.
 
-Tracked release files: **287**
+Tracked release files: **297**
 
 ```text
 l9-assurance/
@@ -260,6 +260,7 @@ l9-assurance/
   tests/conftest.py
   tests/contract/test_schemas.py
   tests/contract/test_verification.py
+  tests/cross_repo/test_core_pr_path_receipt_witness.py
   tests/cross_repo/test_core_tests_observation.py
   tests/cross_repo/test_repository_metadata_control.py
   tests/cross_repo/test_sdk_assurance_observation.py
@@ -267,6 +268,15 @@ l9-assurance/
   tests/fixtures/core-full-suite-49517522402/SOURCE
   tests/fixtures/core-full-suite-49517522402/observations/cursor-governance.error.json
   tests/fixtures/core-full-suite-49517522402/observations/l9-ci-sdk.passed.json
+  tests/fixtures/core-pr-path-receipts/SOURCE.json
+  tests/fixtures/core-pr-path-receipts/observations/empty.cursor-governance-49626344945-1.json
+  tests/fixtures/core-pr-path-receipts/observations/error.cursor-governance-49634596707-1.json
+  tests/fixtures/core-pr-path-receipts/observations/fail.cursor-governance-49619495557-1.json
+  tests/fixtures/core-pr-path-receipts/observations/pass.github-49161992063-1.json
+  tests/fixtures/core-pr-path-receipts/receipts/empty.cursor-governance-49626344945-1.json
+  tests/fixtures/core-pr-path-receipts/receipts/error.cursor-governance-49634596707-1.json
+  tests/fixtures/core-pr-path-receipts/receipts/fail.cursor-governance-49619495557-1.json
+  tests/fixtures/core-pr-path-receipts/receipts/pass.github-49161992063-1.json
   tests/fixtures/qualification/core-canary-48916481816/observations/mandatory-findings.json
   tests/fixtures/qualification/core-canary-48916481816/observations/sdk-validation.json
   tests/fixtures/qualification/core-canary-48916481816/subject.json
