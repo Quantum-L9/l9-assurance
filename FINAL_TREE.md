@@ -2,10 +2,11 @@
 
 Generated from the Python-authoritative source tree. Dependencies, build output, caches, temporary files, Git metadata, and nested archives are excluded.
 
-Tracked release files: **286**
+Tracked release files: **288**
 
 ```text
 l9-assurance/
+  .cursor/governance/CANONICAL_LAW.md
   .github/CODEOWNERS
   .github/dependabot.yml
   .github/governance/execution-profiles.yaml
@@ -284,6 +285,7 @@ l9-assurance/
   tests/unit/test_cli.py
   tests/unit/test_control_requirement_reduction.py
   tests/unit/test_dependency_unknown_handling.py
+  tests/unit/test_empty_selection_disposition.py
   tests/unit/test_harness_record_is_not_evidence.py
   tests/unit/test_observation_identity_integrity.py
   tests/unit/test_policy.py
