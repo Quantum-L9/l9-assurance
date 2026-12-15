@@ -1,0 +1,21 @@
+Real Core-projected l9.tests observations (CICV-M62 AS-1).
+
+source repository: Quantum-L9/l9-ci-core
+workflow:          .github/workflows/nightly-full-suite.yml (schedule)
+run id:            49517522402 (attempt 1, 2026-12-15)
+artifact:          l9-full-suite-shadow-49517522402-1 (artifact id 16871031136)
+producer:          l9-ci-sdk 2.2.0, check l9.tests 1.0.0, mode shadow
+
+files, byte-identical to the artifact's members (sha256):
+  observations/l9-ci-sdk.passed.json
+    <- observations/l9-assurance-observations-shadow-fullsuite-quantum-l9-l9-ci-sdk-1/tests.json
+    3443e2351e6a5571017d5437a29596a64d54d95925842367ee2f5e51a39e540b
+    execution.status passed; subject Quantum-L9/l9-ci-sdk@161cf3e962781fdc8bc12479e561676b74630a46
+  observations/cursor-governance.error.json
+    <- observations/l9-assurance-observations-shadow-fullsuite-quantum-l9-cursor-governance-1/tests.json
+    b55f364a77ff64ab7022a6303c1dd2594e36682e1038f62ee1ea74a8b1334d13
+    execution.status error; subject Quantum-L9/Cursor-Governance@6067eef5147649605b66a5136b0318c84c37e1d2
+
+Not hand-edited. A failed observation is not included: the run's only
+failed l9.tests observation is of a repository out of scope for this
+campaign (CICV-M51).

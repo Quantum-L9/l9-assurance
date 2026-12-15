@@ -2,7 +2,7 @@
 
 Generated from the Python-authoritative source tree. Dependencies, build output, caches, temporary files, Git metadata, and nested archives are excluded.
 
-Tracked release files: **282**
+Tracked release files: **286**
 
 ```text
 l9-assurance/
@@ -260,9 +260,13 @@ l9-assurance/
   tests/conftest.py
   tests/contract/test_schemas.py
   tests/contract/test_verification.py
+  tests/cross_repo/test_core_tests_observation.py
   tests/cross_repo/test_repository_metadata_control.py
   tests/cross_repo/test_sdk_assurance_observation.py
   tests/cross_repo/test_sdk_validation_control.py
+  tests/fixtures/core-full-suite-49517522402/SOURCE
+  tests/fixtures/core-full-suite-49517522402/observations/cursor-governance.error.json
+  tests/fixtures/core-full-suite-49517522402/observations/l9-ci-sdk.passed.json
   tests/fixtures/qualification/core-canary-48916481816/observations/mandatory-findings.json
   tests/fixtures/qualification/core-canary-48916481816/observations/sdk-validation.json
   tests/fixtures/qualification/core-canary-48916481816/subject.json
