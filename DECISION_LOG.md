@@ -100,3 +100,24 @@ parked as the receipt records them:
 - tested rollback;
 - package-channel installation (UNKNOWN-004);
 - governance approval.
+
+## D-012: An authoritative empty test selection satisfies `L9.CI.TESTS`, explicitly
+
+Accepted (CI-CONVERGENCE-2026-12-13, CICV-Q5, CTO answer MC-A280). Core #588
+records an authoritative empty selection as receipt v4's `pass` with nothing
+run: the scope tool selected no test and none ran. The `l9.tests` producer
+projects it as `skipped` and marks it with
+`extensions["l9.tests"] == {"selection": "authoritative_empty", "executed": 0}`.
+
+- A `skipped` `l9.tests` observation carrying exactly that marker satisfies
+  the requirement. The decision says so with its own reason code,
+  `CONTROL_REQUIREMENT_SATISFIED_EMPTY_SELECTION`, and a message naming
+  `authoritative_empty` and `executed 0`. "Nothing ran" therefore never reads
+  as "tests passed" (`CONTROL_REQUIREMENT_SATISFIED`).
+- Authority comes only from the producer's marker. A `skipped` observation
+  without it, or with any other value, extra key or type, stays
+  `indeterminate` (`CONTROL_EVIDENCE_SKIPPED`). A missing or empty list is
+  never read as authoritative.
+- `failed`, `error` and `passed` are unchanged, whatever the marker says.
+- No control, policy class, profile, registry or schema changes. The marker
+  uses the observation's existing `extensions` slot.

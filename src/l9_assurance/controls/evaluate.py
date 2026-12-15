@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from l9_assurance.evidence.canonical import CanonicalizationError, canonical_json
 from l9_assurance.evidence.semver import compare_semver
 
 
@@ -33,6 +34,47 @@ def assess_control(
     if evaluation_type == "no-matching-findings":
         return _assess_findings(control, matches, refs)
     return _assess_requirements(control, evidence, refs)
+
+
+#: Producer marker for Core's authoritative empty selection (Core #588,
+#: CICV-Q5). The `l9.tests` producer sets it only when Core's receipt records
+#: that the scope tool authoritatively selected no test and none ran.
+EMPTY_SELECTION_CHECK = "l9.tests"
+EMPTY_SELECTION_EXTENSION = "l9.tests"
+EMPTY_SELECTION_MARKER = "authoritative_empty"
+
+
+def _authoritative_empty_selection(item: Mapping[str, Any]) -> bool:
+    """True only for a skipped `l9.tests` observation carrying the producer's marker.
+
+    Authority comes only from the producer's explicit marker
+    (`extensions["l9.tests"] == {"selection": "authoritative_empty",
+    "executed": 0}`), never from a missing or empty list. A skipped observation
+    without that exact marker stays indeterminate.
+    """
+    observation = item["observation"]
+    if observation["check"]["id"] != EMPTY_SELECTION_CHECK:
+        return False
+    if observation["execution"]["status"] != "skipped":
+        return False
+    extensions = observation.get("extensions")
+    if not isinstance(extensions, Mapping):
+        return False
+    marker = extensions.get(EMPTY_SELECTION_EXTENSION)
+    if not isinstance(marker, Mapping) or set(marker) != {"selection", "executed"}:
+        return False
+    executed = marker["executed"]
+    # Compare by canonical form, not Python type: admission keeps the parsed
+    # value, and canonicalization writes 0, 0.0 and -0.0 alike as "0", so they
+    # share one evidence identity and must share one verdict (replay boundary).
+    # A boolean is never a count.
+    if isinstance(executed, bool) or not isinstance(executed, (int, float)):
+        return False
+    try:
+        zero = canonical_json(executed) == "0"
+    except CanonicalizationError:
+        return False
+    return marker["selection"] == EMPTY_SELECTION_MARKER and zero
 
 
 def _assess_requirements(
@@ -85,6 +127,17 @@ def _assess_requirements(
                 status = "indeterminate"
             reasons.append(
                 ("CONTROL_EVIDENCE_ERROR", f"{requirement['check']} reported execution error")
+            )
+        elif "skipped" in statuses and all(
+            _authoritative_empty_selection(item) for item in matches
+        ):
+            reasons.append(
+                (
+                    "CONTROL_REQUIREMENT_SATISFIED_EMPTY_SELECTION",
+                    f"{requirement['check']} satisfied by an authoritative empty selection: "
+                    "no test was selected and none ran "
+                    "(selection authoritative_empty, executed 0)",
+                )
             )
         elif "skipped" in statuses:
             if status != "fail":
