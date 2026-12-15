@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from l9_assurance.evidence.canonical import CanonicalizationError, canonical_json
 from l9_assurance.evidence.semver import compare_semver
 
 
@@ -63,12 +64,17 @@ def _authoritative_empty_selection(item: Mapping[str, Any]) -> bool:
     if not isinstance(marker, Mapping) or set(marker) != {"selection", "executed"}:
         return False
     executed = marker["executed"]
-    return (
-        marker["selection"] == EMPTY_SELECTION_MARKER
-        and isinstance(executed, int)
-        and not isinstance(executed, bool)
-        and executed == 0
-    )
+    # Compare by canonical form, not Python type: admission keeps the parsed
+    # value, and canonicalization writes 0, 0.0 and -0.0 alike as "0", so they
+    # share one evidence identity and must share one verdict (replay boundary).
+    # A boolean is never a count.
+    if isinstance(executed, bool) or not isinstance(executed, (int, float)):
+        return False
+    try:
+        zero = canonical_json(executed) == "0"
+    except CanonicalizationError:
+        return False
+    return marker["selection"] == EMPTY_SELECTION_MARKER and zero
 
 
 def _assess_requirements(

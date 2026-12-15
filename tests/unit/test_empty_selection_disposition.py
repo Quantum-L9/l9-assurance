@@ -21,6 +21,7 @@ live pull-request profile.
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 import pytest
@@ -87,6 +88,30 @@ def test_authoritative_empty_selection_satisfies_the_tests_control_explicitly() 
     assert "executed 0" in reason["message"]
 
 
+@pytest.mark.parametrize("executed", [0.0, -0.0], ids=["zero-float", "negative-zero"])
+def test_a_canonically_zero_count_is_the_same_marker(executed: float) -> None:
+    # canonical_json writes 0, 0.0 and -0.0 alike as "0": one evidence
+    # identity, so one verdict (replay boundary).
+    marker = {"selection": "authoritative_empty", "executed": executed}
+    result = _tests_control(_observation("skipped", {"l9.tests": marker}))
+    assert result["status"] == "pass"
+    assert [r["code"] for r in result["reasons"]] == [
+        "CONTROL_REQUIREMENT_SATISFIED_EMPTY_SELECTION"
+    ]
+
+
+def test_the_verdict_survives_a_canonical_round_trip() -> None:
+    from l9_assurance.evidence.canonical import canonical_json
+
+    for executed in (0, 0.0):
+        observation = _observation(
+            "skipped", {"l9.tests": {"selection": "authoritative_empty", "executed": executed}}
+        )
+        reloaded = json.loads(canonical_json(observation))
+        assert canonical_json(reloaded) == canonical_json(observation)
+        assert _tests_control(reloaded)["status"] == _tests_control(observation)["status"]
+
+
 def test_skipped_without_a_marker_stays_indeterminate() -> None:
     result = _tests_control(_observation("skipped"))
     assert result["status"] == "indeterminate"
@@ -105,6 +130,8 @@ def test_skipped_without_a_marker_stays_indeterminate() -> None:
         {"l9.tests": {"selection": "authoritative_empty", "executed": 1}},
         {"l9.tests": {"selection": "authoritative_empty", "executed": False}},
         {"l9.tests": {"selection": "authoritative_empty", "executed": "0"}},
+        {"l9.tests": {"selection": "authoritative_empty", "executed": 0.5}},
+        {"l9.tests": {"selection": "authoritative_empty", "executed": None}},
         {"l9.tests": {**MARKER, "note": "extra"}},
         {"l9.tests": ["authoritative_empty", 0]},
         {"l9.other": dict(MARKER)},
@@ -119,6 +146,8 @@ def test_skipped_without_a_marker_stays_indeterminate() -> None:
         "executed-one",
         "executed-bool",
         "executed-string",
+        "executed-fraction",
+        "executed-null",
         "extra-key",
         "not-an-object",
         "other-namespace",
