@@ -18,7 +18,7 @@ L9 Assurance owns:
 
 It does not run repository scanners, execute tests, orchestrate CI, publish checks, route workflows, mutate repositories, repair code, mine debt, or provide editor behavior.
 
-## Release 2.1.1
+## Release 2.2.0
 
 - Runtime: Python 3.11 through 3.13
 - Package: `l9-assurance`

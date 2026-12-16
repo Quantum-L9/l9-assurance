@@ -26,7 +26,7 @@ def test_capabilities_command_is_canonical() -> None:
     output: list[str] = []
     assert run_cli(["capabilities", "--json"], stdout=output.append, stderr=lambda _: None) == 0
     value = json.loads(output[0])
-    assert value["assurance"]["version"] == "2.1.1"
+    assert value["assurance"]["version"] == "2.2.0"
     assert value["singleIngress"]["entrypoint"] == "l9_assurance.cli.app.run_cli"
 
 

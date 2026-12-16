@@ -1,7 +1,7 @@
 schema: l9.repo-spec/v1
 metadata:
   repository: Quantum-L9/l9-assurance
-  release: 2.1.1
+  release: 2.2.0
   status: release_candidate
   artifact_class: utility_library
   taxonomy_extension: assurance_plane

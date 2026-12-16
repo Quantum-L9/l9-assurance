@@ -1,7 +1,7 @@
 {
   "schema": "l9.assurance-protocol-bundle",
   "schemaVersion": "1.0.0",
-  "assuranceVersion": "2.1.1",
+  "assuranceVersion": "2.2.0",
   "canonicalization": "l9.canonical-json/v1",
   "files": [
     {
@@ -161,6 +161,6 @@
   "sourceBaselineCommit": "python-authoritative-v2.1.1",
   "protocolDigest": {
     "algorithm": "sha256",
-    "value": "f429c4586fa8c1972b26e71c928ae0db4d1262cf325906133acf1b7350940524"
+    "value": "f6f08e40b4fe39565ec5f283ea9dcba130ec7a3ef3238a723592aa245855a83d"
   }
 }

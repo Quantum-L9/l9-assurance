@@ -32,7 +32,7 @@ def _release_files() -> set[str]:
 def test_repo_spec_records_l9_applicability() -> None:
     spec = yaml.safe_load((REPO / ".l9/repo-spec.yaml").read_text(encoding="utf-8"))
     assert spec["metadata"]["repository"] == "Quantum-L9/l9-assurance"
-    assert spec["metadata"]["release"] == "2.1.1"
+    assert spec["metadata"]["release"] == "2.2.0"
     assert spec["transport"] == {
         "inter_node_wire_format": "TransportPacket",
         "packet_envelope": "forbidden",
@@ -56,7 +56,7 @@ def test_l9_meta_covers_every_release_file() -> None:
     assert len(paths) == len(set(paths))
     assert set(paths) == _release_files()
     assert all(record["L9_META"]["schema"] == "l9.file-meta/v1" for record in records)
-    assert all(record["L9_META"]["release"] == "2.1.1" for record in records)
+    assert all(record["L9_META"]["release"] == "2.2.0" for record in records)
 
 
 def test_protocol_yaml_is_deterministic_json_subset() -> None:
