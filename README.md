@@ -18,7 +18,7 @@ L9 Assurance owns:
 
 It does not run repository scanners, execute tests, orchestrate CI, publish checks, route workflows, mutate repositories, repair code, mine debt, or provide editor behavior.
 
-## Release 2.1.1
+## Release 2.2.0
 
 - Runtime: Python 3.11 through 3.13
 - Package: `l9-assurance`
@@ -84,4 +84,3 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), [SPECIFICATION.md](SPECIFICATION.md), [R
 - `.l9/L9_META.jsonl` covers every release file without modifying canonical protocol bytes.
 - Replay state is append-only, bounded, never evicted, and fails closed at capacity.
 - `ALIGNMENT_REPORT.md` records TransportPacket, Gate, schema-field, security, and validation applicability.
-

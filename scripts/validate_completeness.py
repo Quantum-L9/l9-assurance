@@ -13,7 +13,7 @@ from urllib.parse import unquote
 from repository_files import ARCHIVE_SUFFIXES, EXCLUDED_DIRS, repository_files
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = "2.1.1"
+RELEASE = "2.2.0"
 NODE_SUFFIXES = frozenset({".ts", ".tsx", ".js", ".mjs", ".cjs"})
 REQUIRED = [
     ".l9/repo-spec.yaml",

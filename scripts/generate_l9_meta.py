@@ -10,7 +10,7 @@ from repository_files import classify_path, repository_files
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / ".l9" / "L9_META.jsonl"
-RELEASE = "2.1.1"
+RELEASE = "2.2.0"
 REPOSITORY = "Quantum-L9/l9-assurance"
 
 

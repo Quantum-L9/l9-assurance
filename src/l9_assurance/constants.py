@@ -3,7 +3,7 @@ from __future__ import annotations
 from types import MappingProxyType
 
 ASSURANCE_ID = "l9-assurance"
-ASSURANCE_VERSION = "2.1.1"
+ASSURANCE_VERSION = "2.2.0"
 ASSURANCE_REPOSITORY = "Quantum-L9/l9-assurance"
 SCHEMA_VERSION = "1.0.0"
 CANONICALIZATION_ALGORITHM = "l9.canonical-json/v1"

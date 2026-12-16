@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = "2.1.1"
+RELEASE = "2.2.0"
 
 COMMANDS = [
     [sys.executable, "scripts/sync_protocol_bundle.py", "--check"],

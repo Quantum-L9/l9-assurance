@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.0 - 2026-12-16
+
+- An authoritative empty test selection satisfies `L9.CI.TESTS` explicitly, under its own reason code `CONTROL_REQUIREMENT_SATISFIED_EMPTY_SELECTION`, read only from the `l9-ci-sdk` `extensions["l9.tests"]` producer marker, so "nothing ran" never reads as "tests passed" (D-012, #76).
+- Cross-repository witnesses on genuine bytes: real Core `l9.tests` observations through admission and evaluation (#75), and the shadow PR path from a Core `l9.core-analyze-receipt/v4` to an Assurance decision, covering pass, fail, error and empty selection (#77).
+- Admission refuses evidence submitted under a changed obligation; pinned by test (#74).
+- Qualified against a genuine green Core canary run (#70); activation campaign report and SDK producer-trust documentation corrected (#73).
+- Retired the copied `l9-analysis.yml` caller pinned to Core `0894c11c`; organization analysis is Core's required workflow (#69).
+- The evaluator identity in decisions is now `2.2.0`; the replay fixture and the embedded Release-zero protocol bundle manifest are regenerated for it. No schema, control, profile or policy change beyond D-012.
+
 ## 2.1.1 - 2026-12-11
 
 - Admitted `sdkVersion` on artifact references so `l9-ci-sdk` finding-carrying observations pass the schema gate, keeping `unevaluatedProperties: false` (D-010).

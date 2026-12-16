@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "src" / "l9_assurance" / "protocol" / "release-zero"
-VERSION = "2.1.1"
+VERSION = "2.2.0"
 SOURCE_GROUPS = (
     (ROOT / "controls", Path("controls")),
     (ROOT / "profiles", Path("profiles")),
