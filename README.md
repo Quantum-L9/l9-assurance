@@ -84,4 +84,3 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), [SPECIFICATION.md](SPECIFICATION.md), [R
 - `.l9/L9_META.jsonl` covers every release file without modifying canonical protocol bytes.
 - Replay state is append-only, bounded, never evicted, and fails closed at capacity.
 - `ALIGNMENT_REPORT.md` records TransportPacket, Gate, schema-field, security, and validation applicability.
-
