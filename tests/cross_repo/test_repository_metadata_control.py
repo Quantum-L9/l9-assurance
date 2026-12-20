@@ -52,10 +52,12 @@ except ImportError as exc:  # pragma: no cover
             "project_repository_metadata_observation; the repository-metadata "
             "control has no producer to prove against"
         ) from exc
-    pytest.skip(
-        f"l9-ci has no repository-metadata producer ({exc}); "
-        "run the cross-repo CI job to prove this",
-        allow_module_level=True,
+    # A marker, not a module-level `pytest.skip`: that call stops collection, so
+    # Core's Analyze receipt counted these tests as expected and never
+    # collected, and the l9.tests observation read as an evidence error.
+    pytestmark = pytest.mark.skip(
+        reason=f"l9-ci has no repository-metadata producer ({exc}); "
+        "run the cross-repo CI job to prove this"
     )
 
 

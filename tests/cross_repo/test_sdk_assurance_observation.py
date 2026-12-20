@@ -15,7 +15,8 @@ Requires ``l9-ci`` to be importable. The dedicated cross-repo CI job installs
 it and sets ``L9_CROSS_REPO_SDK_REQUIRED=1``, which turns the absence of the
 SDK from a skip into a failure -- so the seam cannot silently stop being
 proven. Everywhere else (a plain ``pytest -q`` in an assurance-only checkout)
-the SDK is genuinely unavailable and the module skips.
+the SDK is genuinely unavailable: the tests are still collected, and each one
+skips with that reason.
 """
 
 from __future__ import annotations
@@ -60,9 +61,11 @@ except ImportError as exc:  # pragma: no cover - see module docstring
             "L9_CROSS_REPO_SDK_REQUIRED=1 but l9-ci is not importable; "
             "the SDK->assurance seam cannot be proven"
         ) from exc
-    pytest.skip(
-        f"l9-ci is not installed ({exc}); run the cross-repo CI job to prove this seam",
-        allow_module_level=True,
+    # A marker, not a module-level `pytest.skip`: that call stops collection, so
+    # Core's Analyze receipt counted these tests as expected and never
+    # collected, and the l9.tests observation read as an evidence error.
+    pytestmark = pytest.mark.skip(
+        reason=f"l9-ci is not installed ({exc}); run the cross-repo CI job to prove this seam"
     )
 
 

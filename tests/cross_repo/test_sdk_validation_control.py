@@ -84,26 +84,27 @@ except ImportError as exc:  # pragma: no cover - see module docstring
             "L9_CROSS_REPO_SDK_REQUIRED=1 but l9-ci is not importable; "
             "the sdk-validation control cannot be proven"
         ) from exc
-    pytest.skip(
-        f"l9-ci is not installed ({exc}); run the cross-repo CI job to prove this",
-        allow_module_level=True,
+    # A marker, not a module-level `pytest.skip`: that call stops collection, so
+    # Core's Analyze receipt counted these tests as expected and never
+    # collected, and the l9.tests observation read as an evidence error.
+    pytestmark = pytest.mark.skip(
+        reason=f"l9-ci is not installed ({exc}); run the cross-repo CI job to prove this"
     )
-
-try:  # pragma: no cover - producer-availability guard, see the note above
-    from l9_ci.commands.observations import project_sdk_validation_observation
-except ImportError as exc:  # pragma: no cover
-    if _SDK_REQUIRED:
-        raise RuntimeError(
-            "L9_CROSS_REPO_SDK_REQUIRED=1 but the installed l9-ci has no "
-            "project_sdk_validation_observation; the sdk-validation control "
-            "has no producer to prove against"
-        ) from exc
-    pytest.skip(
-        "the installed l9-ci has no project_sdk_validation_observation "
-        f"({exc}); L9.CI.SDK_VALIDATION has no producer on this SDK revision, "
-        "so there is nothing to prove yet",
-        allow_module_level=True,
-    )
+else:
+    try:  # pragma: no cover - producer-availability guard, see the note above
+        from l9_ci.commands.observations import project_sdk_validation_observation
+    except ImportError as exc:  # pragma: no cover
+        if _SDK_REQUIRED:
+            raise RuntimeError(
+                "L9_CROSS_REPO_SDK_REQUIRED=1 but the installed l9-ci has no "
+                "project_sdk_validation_observation; the sdk-validation control "
+                "has no producer to prove against"
+            ) from exc
+        pytestmark = pytest.mark.skip(
+            reason="the installed l9-ci has no project_sdk_validation_observation "
+            f"({exc}); L9.CI.SDK_VALIDATION has no producer on this SDK revision, "
+            "so there is nothing to prove yet"
+        )
 
 
 def _valid_bundle_payload(revision: str = REVISION) -> dict[str, Any]:
