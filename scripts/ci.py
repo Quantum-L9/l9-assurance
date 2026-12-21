@@ -28,6 +28,15 @@ COMMANDS = [
     [sys.executable, "scripts/validate_completeness.py"],
 ]
 
+#: The commands that run tests (TEST-NIGHTLY, founder decision 2026-12-21: no
+#: test run on a pull request into main or a push; the nightly runs them).
+#: ``--no-tests`` leaves them out and keeps every gate and the wheel exercise.
+TEST_COMMANDS = (
+    [sys.executable, "-m", "pytest", "-q"],
+    [sys.executable, "scripts/verify_replay.py"],
+    [sys.executable, "scripts/benchmark.py"],
+)
+
 
 RESIDUE_DIR_NAMES = (
     "__pycache__",
@@ -167,16 +176,24 @@ def _exercise_wheel(env: dict[str, str]) -> None:
         )
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if args not in ([], ["--no-tests"]):
+        raise SystemExit(f"usage: ci.py [--no-tests] (got {args})")
+    commands = (
+        [command for command in COMMANDS if command not in TEST_COMMANDS]
+        if args == ["--no-tests"]
+        else COMMANDS
+    )
     env = {
         **os.environ,
         "PYTHONPATH": str(ROOT / "src"),
         "PYTHONDONTWRITEBYTECODE": "1",
     }
-    for index, command in enumerate(COMMANDS, start=1):
+    for index, command in enumerate(commands, start=1):
         if command[-1] == "scripts/validate_completeness.py":
             _clean_residue()
-        print(f"[{index}/{len(COMMANDS)}] {' '.join(command)}", flush=True)
+        print(f"[{index}/{len(commands)}] {' '.join(command)}", flush=True)
         subprocess.run(command, cwd=ROOT, env=env, check=True)
     _exercise_wheel(env)
     _clean_residue()

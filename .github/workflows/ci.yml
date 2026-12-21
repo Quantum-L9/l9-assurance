@@ -8,6 +8,9 @@ on:
       - 'rewrite/**'
       - 'migration/**'
   workflow_dispatch:
+  # TEST-NIGHTLY: the whole suite, replay and benchmark run nightly.
+  schedule:
+    - cron: "7 5 * * *"
 
 permissions:
   contents: read
@@ -71,6 +74,16 @@ jobs:
       - name: Run repository gates
         # .venv/bin/python directly, not `uv run`: uv run re-syncs with exact
         # semantics and prunes the seeded pip that _exercise_wheel needs.
+        # TEST-NIGHTLY (founder, 2026-12-21): on a pull request into main and a
+        # push, every gate and the wheel exercise run on each Python of the
+        # matrix, without the tests; the tests, replay and benchmark run nightly,
+        # on dispatch and on a pull request into another base.
+        env:
+          RUN_TESTS: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.base_ref != github.event.repository.default_branch) }}
         run: |
           set -euo pipefail
-          .venv/bin/python scripts/ci.py
+          if [ "${RUN_TESTS}" = "true" ]; then
+            .venv/bin/python scripts/ci.py
+          else
+            .venv/bin/python scripts/ci.py --no-tests
+          fi

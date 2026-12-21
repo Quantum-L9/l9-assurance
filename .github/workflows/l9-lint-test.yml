@@ -66,9 +66,17 @@ jobs:
           python -m pip install --only-binary :all: "ruff==0.16.1" "mypy==2.3.0"
 
       - name: ruff check
+        # L6: Core's required check runs Repo.mk repo-check (the same ruff 0.16.1)
+        # on a pull request into main; this copy runs only where Core does not.
+        if: >-
+          github.event_name != 'merge_group' && (github.event_name != 'pull_request' || github.base_ref != github.event.repository.default_branch)
         run: ruff check . --output-format=github
 
       - name: ruff format --check
+        # L6: Core's required check runs Repo.mk repo-check (the same ruff 0.16.1)
+        # on a pull request into main; this copy runs only where Core does not.
+        if: >-
+          github.event_name != 'merge_group' && (github.event_name != 'pull_request' || github.base_ref != github.event.repository.default_branch)
         run: ruff format --check .
 
       - name: mypy
@@ -79,6 +87,10 @@ jobs:
 
   test:
     name: Test Suite
+    # TEST-NIGHTLY (2026-12-21): tests run nightly (ci.yml schedule, Core's
+    # nightly full suite), on dispatch and on a pull request into another base.
+    if: >-
+      github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.base_ref != github.event.repository.default_branch)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
