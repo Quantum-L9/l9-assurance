@@ -27,7 +27,7 @@ repo-setup: ## Create .venv and install the project with its development extra
 	@test -x "$(BIN)/python" || $(PYTHON) -m venv "$(VENV)"
 	@"$(BIN)/pip" install --quiet --upgrade pip
 	@"$(BIN)/pip" install --quiet -e ".[dev]"
-	@"$(BIN)/pip" install --quiet "ruff==0.15.5"
+	@"$(BIN)/pip" install --quiet "ruff==0.16.1"
 
 repo-validate: ## Run the static repository gates
 	@"$(BIN)/python" -B scripts/sync_protocol_bundle.py --check
