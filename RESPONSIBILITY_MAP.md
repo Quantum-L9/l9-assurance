@@ -1,17 +1,27 @@
-# Manifest
+# Responsibility map
+
+Which part of this repository is responsible for what. This page is written by
+hand and lists no files; the generated inventories are `FINAL_TREE.md` and
+`.l9/L9_META.jsonl`.
+
+It was called `MANIFEST.md` until 2026-12-22. Tracking a file of that name is how
+a repository adopts the SDK's manifest contract (`l9-ci-sdk` ADR 0009), which
+requires the SDK's own file inventory. This repository never adopted it, so
+`L9.CI.REPOSITORY_METADATA` failed here every night for a contract it does not
+have. It is now a declared absence, which this repository's evaluator reads as
+indeterminate, never as a pass.
 
 ## Repository identity
 
 ```yaml
 repository: Quantum-L9/l9-assurance
-release: 2.1.1
 runtime: python
 package: l9-assurance
 console_script: l9-assurance
 contract_authority: schemas/v1
 ```
 
-## Responsibility map
+## Source and protocol paths
 
 | Path | Responsibility |
 |---|---|
