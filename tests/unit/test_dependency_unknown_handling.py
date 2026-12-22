@@ -60,6 +60,9 @@ def _decide(dependent_severity: str, handling: dict[str, str]) -> dict[str, Any]
     profile = {
         "profile": {"id": "l9.test@1", "version": "1.0.0", "outputClaims": []},
         "controls": [
+            # One satisfied mandatory control, so `pass` stays reachable: a
+            # decision that evaluated nothing mandatory is `indeterminate`.
+            _control("L9.TEST.BASE", "base", "mandatory", None),
             _control("L9.TEST.DEP", "dep", "advisory", None),
             _control("L9.TEST.MAIN", "main", dependent_severity, "L9.TEST.DEP"),
         ],
@@ -74,7 +77,11 @@ def _decide(dependent_severity: str, handling: dict[str, str]) -> dict[str, Any]
         "waivers": [],
     }
     # The advisory dependency positively fails; the dependent's own evidence passes.
-    evidence = [_evidence("dep", "failed"), _evidence("main", "passed")]
+    evidence = [
+        _evidence("base", "passed"),
+        _evidence("dep", "failed"),
+        _evidence("main", "passed"),
+    ]
     return evaluate(SUBJECT, profile, policy, evidence, CONTEXT)
 
 

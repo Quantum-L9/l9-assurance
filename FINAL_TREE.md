@@ -2,7 +2,7 @@
 
 Generated from the Python-authoritative source tree. Dependencies, build output, caches, temporary files, Git metadata, and nested archives are excluded.
 
-Tracked release files: **297**
+Tracked release files: **298**
 
 ```text
 l9-assurance/
@@ -299,6 +299,7 @@ l9-assurance/
   tests/unit/test_observation_identity_integrity.py
   tests/unit/test_policy.py
   tests/unit/test_time_semver_limits.py
+  tests/unit/test_unevaluated_is_not_pass.py
   tests/unit/test_validation_admission.py
   uv.lock
   validation-benchmark.json
