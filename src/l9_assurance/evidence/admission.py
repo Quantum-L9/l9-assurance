@@ -420,7 +420,9 @@ def _admit_one(
             evidence_id=duplicate.evidence_id,
         )
     validations["replay"] = _validation("pass")
-    validations["lineage"] = _validation("pass")
+    # Lineage is not evaluated: the envelope is created with an empty lineage
+    # and no admission step reads one. It stays `skipped`; a validation that
+    # never ran is not a pass.
     validations["integrity"] = _validation("pass")
     envelope = create_evidence_envelope(observation, received_at, channel)
     evidence_id = envelope["evidenceId"]

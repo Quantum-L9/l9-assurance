@@ -163,6 +163,7 @@ def evaluate(
         ],
         "unknowns": _unique_by(unknowns, "unknownId"),
         "dimensions": _dimensions(results, profile["controls"], evidence),
+        **_evidence_mode_extension(evidence),
         "issuedAt": evaluation_time,
         "evaluator": evaluator,
     }
@@ -171,12 +172,39 @@ def evaluate(
     return decision
 
 
+EVIDENCE_MODES_EXTENSION = "l9.assurance.evidence-modes"
+
+
+def _evidence_mode_extension(evidence: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """State the execution modes of the evidence the decision rests on.
+
+    A producer may declare `check.mode` (Core's shadow jobs declare `shadow`).
+    Controls match evidence by producer, check and version and never by mode,
+    so the decision names every declared mode instead of leaving a reader to
+    assume the evidence came from an enforcing run. Absent when no evidence
+    declares a mode.
+    """
+    modes = sorted(
+        {
+            str(mode)
+            for item in evidence
+            if (mode := item.get("observation", {}).get("check", {}).get("mode"))
+        }
+    )
+    return {"extensions": {EVIDENCE_MODES_EXTENSION: modes}} if modes else {}
+
+
 def reduce_verdict(results: Sequence[Mapping[str, Any]]) -> str:
     mandatory = [
         item
         for item in results
         if item.get("severity") == "mandatory" and item.get("status") != "not-applicable"
     ]
+    if not mandatory:
+        # No mandatory control was evaluated for this subject (none declared,
+        # all overridden away, or none applicable). `pass` means mandatory
+        # assurance was established; with nothing evaluated it was not.
+        return "indeterminate"
     if any(item["status"] == "fail" for item in mandatory):
         return "fail"
     if any(item["status"] == "indeterminate" for item in mandatory):
@@ -266,7 +294,7 @@ def _dimensions(
     completeness = 1.0 if not required else len(required & present) / len(required)
     return {
         "controlSatisfaction": round(
-            1.0 if not applicable else (passed + conditional * 0.5) / len(applicable), 4
+            0.0 if not applicable else (passed + conditional * 0.5) / len(applicable), 4
         ),
         "evidenceCompleteness": round(completeness, 4),
         "evidenceFreshness": 1.0 if evidence else 0.0,

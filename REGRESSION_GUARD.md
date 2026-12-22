@@ -9,7 +9,9 @@ The following invariants are mechanically protected:
 - The evaluator imports no filesystem, network, or process APIs.
 - Production modules cannot access the test signer.
 - Canonicalization vectors cover numeric and Unicode edge cases.
-- Exact subject, producer, check, status, freshness, digest, replay, and lineage rules are tested.
+- Exact subject, producer, check, status, freshness, digest, and replay rules are tested.
+- Lineage is not evaluated at admission: the validation is reported `skipped`, never `pass`.
+- A decision in which no mandatory control applied is `indeterminate`, and the verifier refuses a `pass` over no control results.
 - Verdict reduction distinguishes positive failure from missing knowledge.
 - Plan and decision tampering is rejected.
 - Consumer transport is byte-preserving.
