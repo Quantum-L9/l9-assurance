@@ -105,7 +105,9 @@ def _validate_cross_references(value: Mapping[str, Any], reasons: list[str]) -> 
                 )
         projection.append(dict(result))
     supplied = value.get("verdict")
-    if projection and supplied in {"pass", "fail", "conditional", "indeterminate"}:
+    # Reduced even with no control results: a `pass` over nothing is the case
+    # the reduction exists to refuse.
+    if supplied in {"pass", "fail", "conditional", "indeterminate"}:
         reduced = reduce_verdict(projection)
         if reduced != supplied:
             reasons.append(f"$.verdict {supplied} does not match control reduction {reduced}")
