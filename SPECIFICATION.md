@@ -28,18 +28,23 @@ For an exact immutable subject, profile, and policy, Assurance MUST:
 
 ## Release-zero scope
 
-Exactly one subject kind, one producer contract, one profile, one policy family, six producer checks, and seven controls are active.
+Exactly one subject kind, one producer contract, one profile, one policy family, seven producer checks, and eight controls are active.
 
-The six producer checks are:
+The seven producer checks are:
 
 - `l9.repository-metadata`
 - `l9.transport-packet`
+- `l9.gate-sdk-alignment`
 - `l9.sdk-validation`
 - `l9.lint`
 - `l9.tests`
 - `l9.mandatory-findings`
 
-The seventh control, evidence revision consistency, is evaluated by Assurance from admitted evidence.
+The eighth control, evidence revision consistency, is evaluated by Assurance from admitted evidence.
+
+`l9.transport-packet` and `l9.gate-sdk-alignment` apply only to a repository that depends on
+the Gate SDK. Their control is `not-applicable` only on the producer's explicit marker
+(D-013), never on missing evidence.
 
 ## CLI contract
 

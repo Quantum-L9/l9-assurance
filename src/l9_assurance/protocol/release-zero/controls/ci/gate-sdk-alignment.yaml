@@ -1,0 +1,44 @@
+{
+  "id": "L9.CI.GATE_SDK_ALIGNMENT",
+  "version": "1.0.0",
+  "claim": "l9.claim.gate-sdk-current",
+  "title": "Gate SDK is current",
+  "description": "The locked Gate SDK is the current release. Separate from the transport packet, so an old version never reads as a broken packet.",
+  "severity": "mandatory",
+  "applicability": {
+    "subjectKind": "git-revision"
+  },
+  "evidenceRequirements": [
+    {
+      "producer": "l9-ci-sdk",
+      "check": "l9.gate-sdk-alignment",
+      "minimumCheckVersion": "1.0.0",
+      "acceptedExecutionStatus": [
+        "passed",
+        "failed",
+        "error",
+        "skipped"
+      ],
+      "cardinality": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "subjectBinding": {
+        "exactRevision": true
+      },
+      "freshness": {
+        "mode": "revision-bound"
+      }
+    }
+  ],
+  "dependencies": [],
+  "evaluation": {
+    "type": "all-requirements-satisfied"
+  },
+  "freshness": {
+    "mode": "revision-bound"
+  },
+  "waiver": {
+    "allowed": false
+  }
+}

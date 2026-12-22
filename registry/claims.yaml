@@ -20,6 +20,15 @@
       ]
     },
     {
+      "id": "l9.claim.gate-sdk-current",
+      "version": "1.0.0",
+      "title": "Gate SDK is current",
+      "description": "The locked Gate SDK is the current release.",
+      "subjectKinds": [
+        "git-revision"
+      ]
+    },
+    {
       "id": "l9.claim.sdk-validation-satisfied",
       "version": "1.0.0",
       "title": "SDK validation is satisfied",

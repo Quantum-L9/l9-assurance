@@ -2,7 +2,7 @@
 
 Generated from the Python-authoritative source tree. Dependencies, build output, caches, temporary files, Git metadata, and nested archives are excluded.
 
-Tracked release files: **298**
+Tracked release files: **303**
 
 ```text
 l9-assurance/
@@ -51,6 +51,7 @@ l9-assurance/
   UNKNOWN_REGISTER.md
   VALIDATION.md
   controls/ci/evidence-revision-consistency.yaml
+  controls/ci/gate-sdk-alignment.yaml
   controls/ci/lint.yaml
   controls/ci/mandatory-findings.yaml
   controls/ci/repository-metadata.yaml
@@ -112,6 +113,7 @@ l9-assurance/
   fixtures/replay/pull-request-pass/accepted-evidence/ev_77bf9e3f50c3d561b3dcb2a7f43249154739dfc5.json
   fixtures/replay/pull-request-pass/accepted-evidence/ev_8f4f05d30975c1bdd559f60b0fc72f7bb031d06a.json
   fixtures/replay/pull-request-pass/accepted-evidence/ev_ba9c29dd7847b7312fb64f360bd1aa7ad558d25b.json
+  fixtures/replay/pull-request-pass/accepted-evidence/ev_d403b7733364487788b3066f1e9f2a05c266d382.json
   fixtures/replay/pull-request-pass/accepted-evidence/ev_e11f311a92224de3124a92f50a322cb3d6966f0a.json
   fixtures/replay/pull-request-pass/accepted-evidence/ev_f6fecb825aec3e859fefe5372c0582638d1a6cc5.json
   fixtures/replay/pull-request-pass/expected-decision.canonical.json
@@ -119,6 +121,7 @@ l9-assurance/
   fixtures/replay/pull-request-pass/policy.yaml
   fixtures/replay/pull-request-pass/profile.yaml
   fixtures/replay/pull-request-pass/subject.json
+  fixtures/valid/gate-sdk-alignment.observation.json
   fixtures/valid/lint-waiver.json
   fixtures/valid/lint.observation.json
   fixtures/valid/mandatory-findings.observation.json
@@ -209,6 +212,7 @@ l9-assurance/
   src/l9_assurance/policy/waiver.py
   src/l9_assurance/protocol/__init__.py
   src/l9_assurance/protocol/release-zero/controls/ci/evidence-revision-consistency.yaml
+  src/l9_assurance/protocol/release-zero/controls/ci/gate-sdk-alignment.yaml
   src/l9_assurance/protocol/release-zero/controls/ci/lint.yaml
   src/l9_assurance/protocol/release-zero/controls/ci/mandatory-findings.yaml
   src/l9_assurance/protocol/release-zero/controls/ci/repository-metadata.yaml
@@ -298,6 +302,7 @@ l9-assurance/
   tests/unit/test_harness_record_is_not_evidence.py
   tests/unit/test_observation_identity_integrity.py
   tests/unit/test_policy.py
+  tests/unit/test_producer_applicability.py
   tests/unit/test_time_semver_limits.py
   tests/unit/test_unevaluated_is_not_pass.py
   tests/unit/test_validation_admission.py

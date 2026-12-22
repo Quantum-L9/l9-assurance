@@ -14,6 +14,12 @@
       "digest_status": "generated-at-runtime"
     },
     {
+      "id": "L9.CI.GATE_SDK_ALIGNMENT",
+      "version": "1.0.0",
+      "path": "controls/ci/gate-sdk-alignment.yaml",
+      "digest_status": "generated-at-runtime"
+    },
+    {
       "id": "L9.CI.SDK_VALIDATION",
       "version": "1.0.0",
       "path": "controls/ci/sdk-validation.yaml",

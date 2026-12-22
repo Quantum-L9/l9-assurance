@@ -17,7 +17,7 @@ def test_pass_vertical_slice(engine, subject, valid_observations) -> None:
         admission_report=admission,
     )
     assert decision["verdict"] == "pass"
-    assert len(decision["controlResults"]) == 7
+    assert len(decision["controlResults"]) == 8
     assert verify_decision(decision)["valid"]
     assert render_decision_summary(decision).startswith("# L9 Assurance Decision\n")
 

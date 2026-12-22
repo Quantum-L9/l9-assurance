@@ -24,6 +24,7 @@ def build() -> tuple[dict, str]:
     names = [
         "repository-metadata",
         "transport-packet",
+        "gate-sdk-alignment",
         "sdk-validation",
         "lint",
         "tests",

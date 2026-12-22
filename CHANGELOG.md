@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `L9.CI.TRANSPORT_PACKET` and the new mandatory `L9.CI.GATE_SDK_ALIGNMENT` apply only to repositories that depend on the Gate SDK. Each is `not-applicable` only on the `l9-ci-sdk` producer's explicit marker, never on missing evidence. The `l9.pull-request` profile is `1.1.0` (D-013).
 - Admission no longer reports the `lineage` validation as `pass`. The envelope is created with an empty lineage and no admission step reads one, so the validation stays `skipped` (schema-allowed; no schema change). Only the admission report's bytes change.
 - A decision in which no mandatory control applied (none declared, all overridden away, or none applicable to the subject) is `indeterminate`, not `pass`, and its `controlSatisfaction` dimension is `0.0`, not `1.0`. The verifier now recomputes the reduction for a decision with no control results, so a `pass` over nothing is rejected. The shipped profile is unaffected: its controls are mandatory.
 - A decision names the execution modes its evidence declares under `extensions["l9.assurance.evidence-modes"]` (for example `["shadow"]`). A control matches evidence by producer, check and version and never by mode, so the mode is stated instead of left to be assumed. Absent when no evidence declares a mode, so existing decisions and the replay fixture are byte-identical.
