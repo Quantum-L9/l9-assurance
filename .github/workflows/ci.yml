@@ -27,7 +27,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ['3.11', '3.12', '3.13']
+        # A pull request runs one interpreter, the 3.12 Core and l9-lint-test.yml
+        # use. The nightly schedule, a push to a branch above and a dispatch run
+        # every Python that pyproject.toml supports.
+        python-version: ${{ fromJSON(github.event_name == 'pull_request' && '["3.12"]' || '["3.11", "3.12", "3.13"]') }}
     steps:
       - name: Check out source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -76,7 +79,7 @@ jobs:
         # semantics and prunes the seeded pip that _exercise_wheel needs.
         # TEST-NIGHTLY (founder, 2026-12-21): on a pull request into main and a
         # push, every gate and the wheel exercise run on each Python of the
-        # matrix, without the tests; the tests, replay and benchmark run nightly,
+        # matrix (one on a pull request), without the tests; the tests, replay and benchmark run nightly,
         # on dispatch and on a pull request into another base.
         env:
           RUN_TESTS: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.base_ref != github.event.repository.default_branch) }}
