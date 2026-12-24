@@ -54,6 +54,7 @@ def valid_observations() -> list[dict[str, Any]]:
     names = [
         "repository-metadata.observation.json",
         "transport-packet.observation.json",
+        "gate-sdk-alignment.observation.json",
         "sdk-validation.observation.json",
         "lint.observation.json",
         "tests.observation.json",

@@ -9,6 +9,10 @@
       "digest": "8269d68807fbbb7a0e5772dbf832ca5ed266938dab392e9966195a02986be353"
     },
     {
+      "path": "controls/ci/gate-sdk-alignment.yaml",
+      "digest": "e759b7f7b0830352bee6954d896644d36d01f29ef1879d000a80950e4e0bc36d"
+    },
+    {
       "path": "controls/ci/lint.yaml",
       "digest": "1bcd50196ddbcc4e7be81ae10e02830e2fdf2d7ef9767ee6015a32a3171f0cac"
     },
@@ -34,11 +38,11 @@
     },
     {
       "path": "fixtures/compatibility/check-registry.json",
-      "digest": "0d6a0dac701d770f5ec730f92716c76e44d6f5bf06e079062185cbfa3f029942"
+      "digest": "ef36e5cdbd79e44390a002e2910f15483e10f9491d207fe8d53640414d09fe8f"
     },
     {
       "path": "fixtures/compatibility/producer-registry.trusted.json",
-      "digest": "3d0969804d14dc67d8a1d83b6a433cf3546383bb6289f416f10ffd5240551939"
+      "digest": "816d4f15efe9a3885afa35b8e609677beb13b9ca4ab003ba90c5e73cefaf94e6"
     },
     {
       "path": "fixtures/conformance/canonicalization-v1.json",
@@ -50,27 +54,27 @@
     },
     {
       "path": "profiles/pull-request/profile.yaml",
-      "digest": "2ba930e102161af39cfe35af65f279abf6c7ecc042b4da8f251b31e33e6b5392"
+      "digest": "6f0ea9e802f7406a5daeba0c78121d8c598f56280576d08dbb0af7964d811310"
     },
     {
       "path": "registry/checks.yaml",
-      "digest": "0d6a0dac701d770f5ec730f92716c76e44d6f5bf06e079062185cbfa3f029942"
+      "digest": "ef36e5cdbd79e44390a002e2910f15483e10f9491d207fe8d53640414d09fe8f"
     },
     {
       "path": "registry/claims.yaml",
-      "digest": "b2d2adf3f551aeb88a66f188e5ffc1b80995aeb7178dd515045aba20a6df2a89"
+      "digest": "7f41590c4b47152e62dcbea5d87a2f43f621a056495035f3a4a82a7ce68dc7d0"
     },
     {
       "path": "registry/controls.yaml",
-      "digest": "f7752ba31e1b5db304849658393b74303f4a05bb3ab7ddf0a9a91652647cd953"
+      "digest": "8d64ec9aa008ac1f2c5944c9a132182992347c8872cb31f7556eac4b8b0c0223"
     },
     {
       "path": "registry/producers.yaml",
-      "digest": "3d0969804d14dc67d8a1d83b6a433cf3546383bb6289f416f10ffd5240551939"
+      "digest": "816d4f15efe9a3885afa35b8e609677beb13b9ca4ab003ba90c5e73cefaf94e6"
     },
     {
       "path": "registry/profiles.yaml",
-      "digest": "c4bab65936f65d4515d4931fdb4c4d4a78d828bce81fc96a0b018328dcf5e9c2"
+      "digest": "40b01dd0f6ca639ec011758162210dda8ce1474d3587bd5548a90897b350008d"
     },
     {
       "path": "schemas/registry.json",
@@ -161,6 +165,6 @@
   "sourceBaselineCommit": "python-authoritative-v2.1.1",
   "protocolDigest": {
     "algorithm": "sha256",
-    "value": "f6f08e40b4fe39565ec5f283ea9dcba130ec7a3ef3238a723592aa245855a83d"
+    "value": "384d348c44b296d9d3ab30e86d46dd8652feceb47a9f5e62ce37db7f5dd3bdd7"
   }
 }

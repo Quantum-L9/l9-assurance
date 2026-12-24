@@ -3,7 +3,7 @@
   "profiles": [
     {
       "id": "l9.pull-request",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "profiles/pull-request/profile.yaml",
       "policy_path": "profiles/pull-request/policy.yaml"
     }

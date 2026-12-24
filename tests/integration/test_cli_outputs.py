@@ -63,7 +63,7 @@ def test_cli_admit_and_evaluate(tmp_path: Path) -> None:
         )
         == 0
     )
-    assert len(list((admission / "accepted").glob("*.json"))) == 6
+    assert len(list((admission / "accepted").glob("*.json"))) == 7
     code = run_cli(
         [
             "evaluate",

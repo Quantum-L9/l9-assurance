@@ -121,3 +121,21 @@ projects it as `skipped` and marks it with
 - `failed`, `error` and `passed` are unchanged, whatever the marker says.
 - No control, policy class, profile, registry or schema changes. The marker
   uses the observation's existing `extensions` slot.
+
+## D-013: A producer may prove that a Gate SDK control does not apply; SDK currency is its own control
+
+Accepted (founder decision 2026-12-22, CI-SELECTIVE-REUSE-01 P2): the transport packet and
+the Gate SDK version are judged only for a repository that depends on the Gate SDK, and they
+are two controls, so an old version never reads as a broken packet.
+
+- `L9.CI.GATE_SDK_ALIGNMENT` (check `l9.gate-sdk-alignment`, mandatory) is new. The profile
+  `l9.pull-request` is `1.1.0`: eight controls, none removed or weakened.
+- A `skipped` observation of either check carrying exactly
+  `extensions[check] == {"applicability": "not_applicable", "basis": BASIS}` makes its control
+  `not-applicable`. `BASIS` is `no_gate_sdk_dependency`, or for alignment alone
+  `defines_gate_sdk`. The decision keeps the evidence reference and names the basis.
+- A missing observation, a second one, any other status, value, extra key or check stays
+  what it was. An unreadable manifest is the producer's `error`, so it stays indeterminate.
+- The claim of a not-applicable control stays `unsupported`, as for every other
+  not-applicable control: nothing supports it. The aggregate claim reads applicable controls.
+- No schema changes. The marker uses the observation's existing `extensions` slot.

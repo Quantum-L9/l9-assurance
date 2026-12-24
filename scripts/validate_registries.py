@@ -13,10 +13,10 @@ def main() -> int:
     config = load_configuration()
     if len(config["producerRegistry"]["producers"]) != 1:
         raise SystemExit("Release zero must define exactly one producer")
-    if len(config["checkRegistry"]["checks"]) != 6:
-        raise SystemExit("Release zero must define exactly six checks")
-    if len(config["controls"]) != 7:
-        raise SystemExit("Release zero must define exactly seven controls")
+    if len(config["checkRegistry"]["checks"]) != 7:
+        raise SystemExit("Release zero must define exactly seven checks")
+    if len(config["controls"]) != 8:
+        raise SystemExit("Release zero must define exactly eight controls")
     print("Registries and relationships valid")
     return 0
 

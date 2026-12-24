@@ -1,6 +1,6 @@
 {
   "id": "l9.pull-request",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "L9 Pull Request Assurance",
   "subjectKinds": [
     "git-revision"
@@ -12,6 +12,10 @@
     },
     {
       "id": "L9.CI.TRANSPORT_PACKET",
+      "version": "1.0.0"
+    },
+    {
+      "id": "L9.CI.GATE_SDK_ALIGNMENT",
       "version": "1.0.0"
     },
     {

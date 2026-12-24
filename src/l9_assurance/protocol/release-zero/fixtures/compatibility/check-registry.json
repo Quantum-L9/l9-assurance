@@ -38,6 +38,24 @@
       "revoked_versions": []
     },
     {
+      "id": "l9.gate-sdk-alignment",
+      "version": "1.0.0",
+      "owner": "l9-ci-sdk",
+      "output_schema": "l9.observation/v1",
+      "meaning": "locked Gate SDK is the current release",
+      "deterministic": true,
+      "revision_bound": true,
+      "accepted_execution_statuses": [
+        "passed",
+        "failed",
+        "error",
+        "skipped"
+      ],
+      "configuration_digest_required": true,
+      "superseded_versions": [],
+      "revoked_versions": []
+    },
+    {
       "id": "l9.sdk-validation",
       "version": "1.0.0",
       "owner": "l9-ci-sdk",

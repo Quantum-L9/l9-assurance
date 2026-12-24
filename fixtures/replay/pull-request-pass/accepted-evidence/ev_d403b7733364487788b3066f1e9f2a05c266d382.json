@@ -1,0 +1,78 @@
+{
+  "schema": "l9.evidence-envelope",
+  "schemaVersion": "1.0.0",
+  "evidenceId": "ev_d403b7733364487788b3066f1e9f2a05c266d382",
+  "subject": {
+    "kind": "git-revision",
+    "repository": {
+      "host": "github.com",
+      "owner": "Quantum-L9",
+      "name": "example"
+    },
+    "revision": {
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "producer": {
+    "id": "l9-ci-sdk",
+    "version": "2.0.0",
+    "repository": "Quantum-L9/l9-ci-sdk"
+  },
+  "evidenceType": "l9.observation/l9.gate-sdk-alignment",
+  "observedAt": "2026-07-21T00:00:01.000Z",
+  "issuedAt": "2026-07-21T00:00:02.000Z",
+  "payload": {
+    "schema": "l9.observation",
+    "schemaVersion": "1.0.0",
+    "observationId": "obs_l9_gate-sdk-alignment",
+    "producer": {
+      "id": "l9-ci-sdk",
+      "version": "2.0.0",
+      "repository": "Quantum-L9/l9-ci-sdk"
+    },
+    "subject": {
+      "kind": "git-revision",
+      "repository": {
+        "host": "github.com",
+        "owner": "Quantum-L9",
+        "name": "example"
+      },
+      "revision": {
+        "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "check": {
+      "id": "l9.gate-sdk-alignment",
+      "version": "1.0.0",
+      "configurationDigest": {
+        "algorithm": "sha256",
+        "value": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "execution": {
+      "runId": "run_fixture",
+      "attempt": 1,
+      "status": "passed",
+      "startedAt": "2026-07-21T00:00:00.000Z",
+      "completedAt": "2026-07-21T00:00:01.000Z"
+    },
+    "summary": {
+      "findingCount": 0,
+      "errorCount": 0,
+      "warningCount": 0,
+      "informationalCount": 0
+    },
+    "findings": [],
+    "artifacts": []
+  },
+  "payloadDigest": {
+    "algorithm": "sha256",
+    "value": "12778b456662c104ea215567b436ce609058db5cf2ac2913a0c9e5778a1e3d1c"
+  },
+  "sourceObservationId": "obs_l9_gate-sdk-alignment",
+  "lineage": [],
+  "admissionContext": {
+    "receivedAt": "2026-07-21T00:00:02.000Z",
+    "channel": "local"
+  }
+}
