@@ -6,6 +6,7 @@
 - Admission no longer reports the `lineage` validation as `pass`. The envelope is created with an empty lineage and no admission step reads one, so the validation stays `skipped` (schema-allowed; no schema change). Only the admission report's bytes change.
 - A decision in which no mandatory control applied (none declared, all overridden away, or none applicable to the subject) is `indeterminate`, not `pass`, and its `controlSatisfaction` dimension is `0.0`, not `1.0`. The verifier now recomputes the reduction for a decision with no control results, so a `pass` over nothing is rejected. The shipped profile is unaffected: its controls are mandatory.
 - A decision names the execution modes its evidence declares under `extensions["l9.assurance.evidence-modes"]` (for example `["shadow"]`). A control matches evidence by producer, check and version and never by mode, so the mode is stated instead of left to be assumed. Absent when no evidence declares a mode, so existing decisions and the replay fixture are byte-identical.
+- `MANIFEST.md` is now `RESPONSIBILITY_MAP.md`. It was a hand-written map, and tracking the old name adopts the SDK's manifest contract, so `L9.CI.REPOSITORY_METADATA` failed for this repository every night. Its stale `release` line is gone; `pyproject.toml` states the version.
 
 ## 2.2.0 - 2026-12-16
 

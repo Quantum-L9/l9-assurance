@@ -27,7 +27,7 @@ REQUIRED = [
     "SECURITY.md",
     "CONTRIBUTING.md",
     "CHANGELOG.md",
-    "MANIFEST.md",
+    "RESPONSIBILITY_MAP.md",
     "VALIDATION.md",
     "UNKNOWN_REGISTER.md",
     "REGRESSION_GUARD.md",
